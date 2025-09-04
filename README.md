@@ -44,11 +44,12 @@ The template includes comprehensive demos showcasing:
 ├── services/           # API services and external integrations
 │   ├── api/           # API client and endpoints
 │   ├── auth/          # Authentication services
-│   └── storage/       # Storage services (MMKV)
+│   ├── queries/       # Tanstack Query hooks and configuration
+│   └── storage/       # Storage services (AsyncStorage)
 ├── store/             # State management (Zustand)
 │   ├── authStore/     # Authentication state
 │   └── globalStore/   # Global app state
-├── hooks/             # Custom React hooks
+├── hooks/             # Custom React hooks (non-query related)
 ├── utils/             # Utility functions
 ├── constants/         # App constants
 ├── types/             # TypeScript type definitions
@@ -128,7 +129,7 @@ The template includes a robust API client setup:
 
 #### Making API Calls
 ```typescript
-import { usePosts, useCreatePost } from '@/hooks/useDemo';
+import { usePosts, useCreatePost } from '@/services/queries';
 
 // Fetch data
 const { data: posts, isLoading, error } = usePosts();
@@ -201,7 +202,7 @@ Themes are automatically applied to all Gluestack UI components and stored in MM
 The template includes a complete authentication flow:
 
 ```typescript
-import { useLogin, useLogout } from '@/hooks/useAuth';
+import { useLogin, useLogout } from '@/services/queries';
 
 const login = useLogin();
 const logout = useLogout();

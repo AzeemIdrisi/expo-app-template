@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Alert } from "react-native";
 import { Button, ButtonText } from "@/components/ui/button";
 import { Input, InputField } from "@/components/ui/input";
 import { useAuthStore } from "@/store/authStore";
-import { useLogin, useLogout } from "@/hooks/useAuth";
+import { useLogin, useLogout } from "@/services/queries";
 
 export default function ProfileScreen() {
   const { user, isAuthenticated } = useAuthStore();

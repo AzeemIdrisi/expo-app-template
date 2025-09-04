@@ -226,10 +226,10 @@ export const myApi = {
 #### Creating Custom Hooks
 
 ```typescript
-// hooks/useMyData.ts
+// services/queries/myData.ts
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { myApi } from '@/services/api/myService';
-import { queryKeys } from '@/config/queryClient';
+import { queryKeys } from '@/services/queries';
 
 // Query hooks
 export const useMyData = (params?: any) => {

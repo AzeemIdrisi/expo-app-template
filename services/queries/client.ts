@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { ApiError } from "../types/api.types";
+import { ApiError } from "../../types/api.types";
 
 /**
  * React Query Configuration

@@ -1,10 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { demoApi } from "../services/api/demo";
-import { queryKeys } from "../config/queryClient";
-import { Post, Todo, Comment } from "../types/api.types";
+import { demoApi } from "../api/demo";
+import { queryKeys } from "./client";
+import { Post, Todo, Comment } from "../../types/api.types";
 
 /**
- * Demo API Hooks
+ * Demo API Query Hooks
  * These hooks demonstrate best practices for API integration
  */
 

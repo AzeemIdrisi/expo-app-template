@@ -6,7 +6,7 @@ import {
   useCreatePost,
   useUpdatePost,
   useDeletePost,
-} from "@/hooks/useDemo";
+} from "@/services/queries";
 
 export default function ApiDemo() {
   const { data: posts, isLoading, error, refetch } = usePosts();

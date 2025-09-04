@@ -13,7 +13,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { useColorScheme } from "@/components/useColorScheme";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-import { queryClient } from "@/config/queryClient";
+import { queryClient } from "@/services/queries";
 import {
   useAppInitialization,
   useAppStateRefetch,

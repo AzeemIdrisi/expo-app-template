@@ -3,7 +3,7 @@ import { ScrollView, View, Text, Alert } from "react-native";
 import { Button, ButtonText } from "@/components/ui/button";
 import { useAuthStore } from "@/store/authStore";
 import { useGlobalStore } from "@/store/globalStore";
-import { usePosts } from "@/hooks/useDemo";
+import { usePosts } from "@/services/queries";
 
 export default function HomeScreen() {
   const { user, isAuthenticated } = useAuthStore();

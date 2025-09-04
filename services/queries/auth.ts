@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { authApi } from "../services/api/auth";
-import { useAuthStore } from "../store/authStore";
-import { queryKeys } from "../config/queryClient";
-import { LoginRequest, RegisterRequest } from "../types/auth.types";
+import { authApi } from "../api/auth";
+import { useAuthStore } from "../../store/authStore";
+import { queryKeys } from "./client";
+import { LoginRequest, RegisterRequest } from "../../types/auth.types";
 
 /**
- * Authentication Hooks
+ * Authentication Query Hooks
  */
 
 // Login hook
