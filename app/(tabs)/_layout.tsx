@@ -25,6 +25,7 @@ export default function TabLayout() {
           backgroundColor: colorScheme === "dark" ? "#000000" : "#FFFFFF",
         },
         headerTintColor: colorScheme === "dark" ? "#FFFFFF" : "#000000",
+        animation: "shift",
       }}
     >
       <Tabs.Screen
