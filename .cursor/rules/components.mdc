@@ -1,0 +1,362 @@
+---
+globs: "components/**/*.tsx,screens/**/*.tsx"
+description: "Component development patterns and UI guidelines"
+---
+
+# Component Development Guidelines
+
+## 🎨 UI Component Patterns
+
+### Gluestack UI Usage
+Always use Gluestack UI components for consistent design:
+
+```typescript
+// Button components
+import { Button, ButtonText } from '@/components/ui/button';
+
+<Button action="primary" variant="solid" size="md">
+  <ButtonText>Primary Action</ButtonText>
+</Button>
+
+<Button action="secondary" variant="outline">
+  <ButtonText>Secondary Action</ButtonText>
+</Button>
+
+// Input components
+import { Input, InputField } from '@/components/ui/input';
+
+<Input isInvalid={!!error}>
+  <InputField 
+    placeholder="Enter text" 
+    value={value}
+    onChangeText={onChange}
+  />
+</Input>
+
+// Form control for labels and errors
+import { FormControl, FormControlLabel, FormControlError } from '@/components/ui/form-control';
+
+<FormControl isInvalid={!!error}>
+  <FormControlLabel>
+    <Text>Field Label</Text>
+  </FormControlLabel>
+  <Input>
+    <InputField placeholder="Input" />
+  </Input>
+  <FormControlError>
+    <Text>{error}</Text>
+  </FormControlError>
+</FormControl>
+```
+
+### ActionSheet Usage
+```typescript
+import { Actionsheet, ActionsheetBackdrop, ActionsheetContent, ActionsheetDragIndicator } from '@/components/ui/actionsheet';
+
+<Actionsheet isOpen={isOpen} onClose={onClose}>
+  <ActionsheetBackdrop />
+  <ActionsheetContent>
+    <ActionsheetDragIndicator />
+    {/* Content here */}
+  </ActionsheetContent>
+</Actionsheet>
+```
+
+### Alert Dialog Usage
+```typescript
+import { AlertDialog, AlertDialogBackdrop, AlertDialogContent } from '@/components/ui/alert-dialog';
+
+<AlertDialog isOpen={isOpen} onClose={onClose}>
+  <AlertDialogBackdrop />
+  <AlertDialogContent>
+    {/* Alert content */}
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## 🏗️ Component Structure
+
+### Screen Component Template
+```typescript
+import React from 'react';
+import { ScrollView, View, Text } from 'react-native';
+import { Button, ButtonText } from '@/components/ui/button';
+
+interface ScreenProps {
+  // Define any route params here
+}
+
+export default function MyScreen({ }: ScreenProps) {
+  // 1. State and hooks
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // 2. Custom hooks and data fetching
+  const { data, error } = useMyData();
+  
+  // 3. Event handlers
+  const handleAction = useCallback(() => {
+    // Handle action
+  }, []);
+  
+  // 4. Early returns for loading/error states
+  if (error) {
+    return <ErrorScreen error={error} />;
+  }
+  
+  // 5. Main render
+  return (
+    <ScrollView className="flex-1 bg-background-0">
+      <View className="p-6">
+        <Text className="text-3xl font-bold text-typography-900 mb-6">
+          Screen Title
+        </Text>
+        
+        {/* Screen content */}
+        
+        <Button onPress={handleAction} disabled={isLoading}>
+          <ButtonText>
+            {isLoading ? 'Loading...' : 'Action'}
+          </ButtonText>
+        </Button>
+      </View>
+    </ScrollView>
+  );
+}
+```
+
+### Reusable Component Template
+```typescript
+import React from 'react';
+import { View, Text, Pressable } from 'react-native';
+
+interface ComponentProps {
+  title: string;
+  description?: string;
+  onPress?: () => void;
+  variant?: 'default' | 'highlighted';
+  isDisabled?: boolean;
+}
+
+export default function MyComponent({ 
+  title, 
+  description, 
+  onPress,
+  variant = 'default',
+  isDisabled = false
+}: ComponentProps) {
+  const baseClasses = "p-4 rounded-xl border";
+  const variantClasses = variant === 'highlighted' 
+    ? "bg-primary-50 border-primary-200" 
+    : "bg-background-50 border-border-200";
+  
+  const Component = onPress ? Pressable : View;
+  
+  return (
+    <Component 
+      className={`${baseClasses} ${variantClasses} ${isDisabled ? 'opacity-50' : ''}`}
+      onPress={isDisabled ? undefined : onPress}
+      disabled={isDisabled}
+    >
+      <Text className="text-lg font-semibold text-typography-900 mb-1">
+        {title}
+      </Text>
+      {description && (
+        <Text className="text-sm text-typography-600">
+          {description}
+        </Text>
+      )}
+    </Component>
+  );
+}
+```
+
+## 🎨 Styling Guidelines
+
+### Tailwind Class Patterns
+```typescript
+// Layout classes
+"flex-1"                    // Full flex
+"p-4", "p-6"               // Padding
+"m-4", "mb-6"              // Margins
+"rounded-lg", "rounded-xl"  // Border radius
+
+// Background colors (theme-aware)
+"bg-background-0"          // Main background
+"bg-background-50"         // Card background
+"bg-primary-50"            // Primary tinted background
+"bg-error-50"              // Error tinted background
+
+// Text colors (theme-aware)
+"text-typography-900"      // Primary text
+"text-typography-600"      // Secondary text
+"text-primary-700"         // Primary colored text
+"text-error-700"           // Error colored text
+
+// Borders (theme-aware)
+"border-border-200"        // Default border
+"border-primary-200"       // Primary border
+"border-error-200"         // Error border
+
+// Typography
+"text-xs", "text-sm", "text-lg", "text-xl", "text-2xl", "text-3xl"
+"font-normal", "font-medium", "font-semibold", "font-bold"
+```
+
+### Dark Mode Support
+All components automatically support dark mode through Gluestack theme tokens:
+
+```typescript
+// These classes automatically adapt to dark mode
+<View className="bg-background-0">           {/* White in light, dark in dark mode */}
+  <Text className="text-typography-900">     {/* Black in light, white in dark mode */}
+    Content
+  </Text>
+</View>
+```
+
+## 📝 Form Components
+
+### Form with React Hook Form
+```typescript
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+const schema = z.object({
+  email: z.string().email('Invalid email'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
+});
+
+type FormData = z.infer<typeof schema>;
+
+export default function LoginForm() {
+  const { control, handleSubmit, formState: { errors } } = useForm<FormData>({
+    resolver: zodResolver(schema),
+  });
+
+  return (
+    <View className="space-y-4">
+      <FormControl isInvalid={!!errors.email}>
+        <FormControlLabel>
+          <Text>Email</Text>
+        </FormControlLabel>
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <Input>
+              <InputField
+                placeholder="Enter email"
+                onBlur={onBlur}
+                onChangeText={onChange}
+                value={value}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+            </Input>
+          )}
+        />
+        {errors.email && (
+          <FormControlError>
+            <Text>{errors.email.message}</Text>
+          </FormControlError>
+        )}
+      </FormControl>
+    </View>
+  );
+}
+```
+
+## 📱 Loading and Error States
+
+### Loading Components
+```typescript
+// Skeleton loading
+import { Skeleton, SkeletonText } from '@/components/ui/skeleton';
+
+<View className="p-4">
+  <Skeleton className="h-4 w-3/4 mb-2" />
+  <SkeletonText lines={3} />
+</View>
+
+// Button loading state
+<Button disabled={isLoading}>
+  <ButtonText>
+    {isLoading ? 'Loading...' : 'Submit'}
+  </ButtonText>
+</Button>
+```
+
+### Error Components
+```typescript
+// Error display component
+function ErrorDisplay({ error, onRetry }: { error: string; onRetry?: () => void }) {
+  return (
+    <View className="p-6 bg-error-50 rounded-xl border border-error-200">
+      <Text className="text-error-800 font-semibold mb-2">
+        Something went wrong
+      </Text>
+      <Text className="text-error-700 mb-4">
+        {error}
+      </Text>
+      {onRetry && (
+        <Button action="negative" variant="outline" onPress={onRetry}>
+          <ButtonText>Try Again</ButtonText>
+        </Button>
+      )}
+    </View>
+  );
+}
+```
+
+## 🎯 Performance Optimization
+
+### Component Memoization
+```typescript
+import React, { memo, useMemo } from 'react';
+
+// Memo for expensive components
+export default memo(function ExpensiveComponent({ data, onPress }) {
+  const processedData = useMemo(() => {
+    return data.map(item => ({ ...item, processed: true }));
+  }, [data]);
+
+  return (
+    <View>
+      {processedData.map(item => (
+        <ItemComponent key={item.id} item={item} onPress={onPress} />
+      ))}
+    </View>
+  );
+});
+
+// Memo with custom comparison
+export default memo(function MyComponent(props) {
+  return <View>{/* Component */}</View>;
+}, (prevProps, nextProps) => {
+  return prevProps.id === nextProps.id && prevProps.title === nextProps.title;
+});
+```
+
+### List Optimization
+```typescript
+// Use FlatList for large lists
+import { FlatList } from 'react-native';
+
+<FlatList
+  data={items}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => <ItemComponent item={item} />}
+  removeClippedSubviews={true}
+  maxToRenderPerBatch={10}
+  windowSize={10}
+  initialNumToRender={10}
+  getItemLayout={(data, index) => ({
+    length: ITEM_HEIGHT,
+    offset: ITEM_HEIGHT * index,
+    index,
+  })}
+/>
+```
+
+Always follow these patterns for consistent, performant, and maintainable components.

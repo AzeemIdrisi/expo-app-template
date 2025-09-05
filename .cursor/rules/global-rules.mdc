@@ -1,0 +1,178 @@
+---
+alwaysApply: true
+description: "Global project rules and architecture guidelines"
+---
+
+# React Native Template - Global Rules
+
+This is a production-ready React Native template with modern architecture and best practices.
+
+## 🏗️ Project Architecture
+
+### Core Technologies
+- **React Native**: Cross-platform mobile development  
+- **Expo**: Development platform and toolchain
+- **TypeScript**: Type-safe JavaScript
+- **Gluestack UI**: Modern, accessible UI components
+- **Zustand**: Lightweight state management
+- **AsyncStorage**: Reliable persistent key-value storage
+- **Tanstack Query**: Data synchronization and caching
+- **Axios**: HTTP client for API requests
+- **Expo Router**: File-based navigation
+
+### Folder Structure
+```
+├── components/           # Reusable UI components
+│   ├── common/          # Generic components
+│   ├── forms/           # Form-specific components
+│   └── ui/              # Gluestack UI components
+├── screens/             # Screen components
+│   ├── auth/           # Authentication screens
+│   ├── home/           # Home screens
+│   ├── profile/        # Profile screens
+│   └── demo/           # Component demo screens
+├── navigation/          # Navigation configuration
+├── services/           # API services and external integrations
+│   ├── api/           # API client and endpoints
+│   ├── auth/          # Authentication services
+│   ├── queries/       # Tanstack Query hooks and configuration
+│   └── storage/       # Storage services (AsyncStorage)
+├── store/             # State management (Zustand)
+│   ├── authStore/     # Authentication state
+│   └── globalStore/   # Global app state
+├── hooks/             # Custom React hooks (non-query related)
+├── utils/             # Utility functions
+├── constants/         # App constants
+├── types/             # TypeScript type definitions
+├── config/            # Environment and app configuration
+└── __tests__/         # Test files
+```
+
+## 🧑‍💻 Coding Guidelines
+
+### Styling Guidelines
+- Always use **Shadcn UI components** when creating or editing UI elements
+- **Avoid hard-coded colors** - use Gluestack theme tokens like `primary`, `neutral`, etc.
+- Ensures compatibility with both **light** and **dark** modes
+- Only use hard-coded colors if explicitly required
+
+### Forms
+- For forms with more than **two input fields**:
+  - Use `react-hook-form` for managing form state
+  - Use `zod` for schema-based validation
+
+### Code Structure
+- Break down large components or logic into **modular, reusable parts**
+- Promote a **plug-and-play** architecture for maximum reusability
+- Use **meaningful names** for all files and folders
+- Avoid unnecessary file/folder nesting and large monolithic components
+
+### Code Complexity
+- For major features or logic overhauls, share a **brief implementation plan** before coding
+- Prioritize **readability** when building UI
+- Avoid premature optimization unless explicitly asked
+- Keep components simple and intuitive
+
+### Comments
+- Keep the code **self-explanatory**
+- Write comments only when the logic is **non-obvious** or **complex**
+
+## 🏪 State Management with Zustand
+
+### Store Pattern
+```typescript
+interface StoreState {
+  // State properties
+  data: DataType;
+  isLoading: boolean;
+  error: string | null;
+  
+  // Actions
+  fetchData: () => Promise<void>;
+  updateData: (data: DataType) => void;
+  clearError: () => void;
+}
+```
+
+### Best Practices
+- **Slice Pattern**: Separate stores by domain (auth, user, app)
+- **Immutable Updates**: Always return new state objects
+- **Async Actions**: Handle loading and error states
+- **Persistence**: Use AsyncStorage for critical state persistence
+- **Subscriptions**: Use selectors to prevent unnecessary re-renders
+
+## 🌐 API Integration
+
+### API Client Architecture
+```
+Component → Hook → Service → API Client → Server
+    ↓        ↓        ↓         ↓
+  UI Update ← State ← Response ← HTTP
+```
+
+### Usage Patterns
+```typescript
+// Fetch data
+const { data: posts, isLoading, error } = usePosts();
+
+// Mutate data
+const createPost = useCreatePost();
+createPost.mutate({ title: 'New Post', body: 'Content' });
+```
+
+## 💾 Storage with AsyncStorage
+
+### Storage Service Usage
+```typescript
+import { StorageService } from '@/services/storage/asyncStorage';
+
+// Store data (async)
+await StorageService.set('key', { data: 'value' });
+
+// Retrieve data (async)
+const data = await StorageService.get('key');
+
+// Auth-specific storage (async)
+await StorageService.setAuthToken('your-token');
+const token = await StorageService.getAuthToken();
+```
+
+## 🎨 UI Components with Gluestack
+
+### Component Usage
+```typescript
+import { Button, ButtonText } from '@/components/ui/button';
+import { Input, InputField } from '@/components/ui/input';
+
+<Button action="primary" onPress={handlePress}>
+  <ButtonText>Click Me</ButtonText>
+</Button>
+
+<Input>
+  <InputField placeholder="Enter text" />
+</Input>
+```
+
+## 📱 Navigation with Expo Router
+
+### Navigation Patterns
+```typescript
+import { router } from 'expo-router';
+
+// Navigate to screen
+router.push('/profile');
+
+// Navigate with parameters
+router.push('/user/123');
+
+// Go back
+router.back();
+```
+
+## ⚙️ General Best Practices
+
+- **Keep it simple** and intuitive
+- Follow the **DRY principle** — avoid repeating logic or components
+- When unclear about context, **refer to existing patterns/files** in the codebase
+- Do not over-engineer; prioritize **clarity** and **maintainability**
+- Always prefer editing existing files over creating new ones unless absolutely necessary

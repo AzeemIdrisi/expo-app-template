@@ -1,0 +1,361 @@
+---
+globs: "*.ts,*.tsx"
+description: "TypeScript and React specific coding guidelines"
+---
+
+# TypeScript & React Guidelines
+
+## 🎯 TypeScript Best Practices
+
+### Interface Definitions
+```typescript
+// Always define interfaces for component props
+interface ComponentProps {
+  title: string;
+  description?: string;
+  onPress?: () => void;
+  variant?: 'primary' | 'secondary' | 'outline';
+  isLoading?: boolean;
+}
+
+// Use proper generic types
+interface ApiResponse<T> {
+  data: T;
+  message: string;
+  success: boolean;
+}
+
+// Define union types for variants
+type ButtonVariant = 'solid' | 'outline' | 'ghost';
+type ButtonAction = 'primary' | 'secondary' | 'positive' | 'negative';
+```
+
+### Type Safety Rules
+- Always use explicit return types for functions
+- Prefer `interface` over `type` for object shapes
+- Use `const assertions` for immutable data
+- Avoid `any` type - use `unknown` instead
+- Use type guards for runtime type checking
+
+```typescript
+// Good: Explicit return type
+function formatUser(user: User): string {
+  return `${user.firstName} ${user.lastName}`;
+}
+
+// Good: Type guard
+function isUser(obj: unknown): obj is User {
+  return typeof obj === 'object' && obj !== null && 'id' in obj;
+}
+
+// Good: Const assertion
+const THEME_OPTIONS = ['light', 'dark', 'system'] as const;
+type ThemeOption = typeof THEME_OPTIONS[number];
+```
+
+## ⚛️ React Component Guidelines
+
+### Component Structure
+```typescript
+// 1. Imports (external libraries first, then internal)
+import React, { useState, useCallback } from 'react';
+import { View, Text } from 'react-native';
+import { Button, ButtonText } from '@/components/ui/button';
+
+// 2. Type definitions
+interface MyComponentProps {
+  title: string;
+  onSubmit: (data: FormData) => void;
+}
+
+// 3. Component definition
+export default function MyComponent({ title, onSubmit }: MyComponentProps) {
+  // 4. State hooks
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // 5. Custom hooks
+  const { data, error } = useMyData();
+  
+  // 6. Callback functions
+  const handleSubmit = useCallback((data: FormData) => {
+    setIsLoading(true);
+    onSubmit(data);
+    setIsLoading(false);
+  }, [onSubmit]);
+  
+  // 7. Early returns
+  if (error) return <ErrorComponent />;
+  
+  // 8. Render
+  return (
+    <View>
+      <Text>{title}</Text>
+      <Button onPress={handleSubmit} disabled={isLoading}>
+        <ButtonText>Submit</ButtonText>
+      </Button>
+    </View>
+  );
+}
+```
+
+### Hooks Guidelines
+```typescript
+// Custom hook patterns
+export function useMyData(id?: string) {
+  const [data, setData] = useState<MyData | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const fetchData = useCallback(async () => {
+    if (!id) return;
+    
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const result = await api.getData(id);
+      setData(result);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unknown error');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [id]);
+  
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+  
+  return { data, isLoading, error, refetch: fetchData };
+}
+```
+
+## 🏪 State Management Types
+
+### Zustand Store Types
+```typescript
+interface AuthState {
+  user: User | null;
+  token: string | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
+  
+  // Actions
+  login: (credentials: LoginCredentials) => Promise<void>;
+  logout: () => Promise<void>;
+  setUser: (user: User) => void;
+  clearError: () => void;
+}
+
+// Store creation with proper typing
+export const useAuthStore = create<AuthState>()((set, get) => ({
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  isLoading: false,
+  error: null,
+  
+  login: async (credentials) => {
+    set({ isLoading: true, error: null });
+    try {
+      const response = await authApi.login(credentials);
+      const { user, token } = response.data;
+      
+      await StorageService.setAuthToken(token);
+      await StorageService.set('user', user);
+      
+      set({ 
+        user, 
+        token, 
+        isAuthenticated: true, 
+        isLoading: false 
+      });
+    } catch (error) {
+      set({ 
+        error: error instanceof Error ? error.message : 'Login failed', 
+        isLoading: false 
+      });
+    }
+  },
+  
+  logout: async () => {
+    await StorageService.removeAuthToken();
+    await StorageService.remove('user');
+    set({ 
+      user: null, 
+      token: null, 
+      isAuthenticated: false 
+    });
+  },
+  
+  setUser: (user) => set({ user }),
+  clearError: () => set({ error: null }),
+}));
+```
+
+## 🌐 API Types
+
+### API Response Types
+```typescript
+// Generic API response wrapper
+interface ApiResponse<T = any> {
+  data: T;
+  message: string;
+  success: boolean;
+  pagination?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+// Specific data types
+interface User {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: 'admin' | 'user' | 'moderator';
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface Post {
+  id: string;
+  title: string;
+  body: string;
+  authorId: string;
+  author?: User;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// Request types
+interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+interface CreatePostRequest {
+  title: string;
+  body: string;
+}
+
+interface UpdatePostRequest extends Partial<CreatePostRequest> {}
+```
+
+### API Service Types
+```typescript
+// API client types
+interface ApiClient {
+  get<T = any>(url: string, config?: any): Promise<ApiResponse<T>>;
+  post<T = any>(url: string, data?: any, config?: any): Promise<ApiResponse<T>>;
+  put<T = any>(url: string, data?: any, config?: any): Promise<ApiResponse<T>>;
+  delete<T = any>(url: string, config?: any): Promise<ApiResponse<T>>;
+}
+
+// Service implementation types
+export const userApi: {
+  getUsers: (params?: any) => Promise<ApiResponse<User[]>>;
+  getUserById: (id: string) => Promise<ApiResponse<User>>;
+  createUser: (data: CreateUserRequest) => Promise<ApiResponse<User>>;
+  updateUser: (id: string, data: UpdateUserRequest) => Promise<ApiResponse<User>>;
+  deleteUser: (id: string) => Promise<ApiResponse<void>>;
+} = {
+  getUsers: (params) => ApiClient.get('/users', { params }),
+  getUserById: (id) => ApiClient.get(`/users/${id}`),
+  createUser: (data) => ApiClient.post('/users', data),
+  updateUser: (id, data) => ApiClient.put(`/users/${id}`, data),
+  deleteUser: (id) => ApiClient.delete(`/users/${id}`),
+};
+```
+
+## 📱 Navigation Types
+
+### Route Parameter Types
+```typescript
+// Define route parameters
+export type RootStackParamList = {
+  Home: undefined;
+  Profile: { userId: string };
+  Settings: undefined;
+  PostDetail: { postId: string; commentId?: string };
+  EditPost: { post: Post };
+};
+
+// Use with Expo Router
+import { router } from 'expo-router';
+
+// Type-safe navigation
+const navigateToProfile = (userId: string) => {
+  router.push(`/profile/${userId}`);
+};
+
+const navigateToPost = (postId: string, commentId?: string) => {
+  const params = commentId ? `?commentId=${commentId}` : '';
+  router.push(`/post/${postId}${params}`);
+};
+```
+
+## 🎨 Styling Types
+
+### Style Prop Types
+```typescript
+// Common style prop patterns
+interface StyledComponentProps {
+  className?: string;
+  style?: ViewStyle;
+  testID?: string;
+}
+
+// Color variant types
+type ColorVariant = 
+  | 'primary' 
+  | 'secondary' 
+  | 'success' 
+  | 'warning' 
+  | 'error' 
+  | 'info';
+
+// Size variant types
+type SizeVariant = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+// Component variant combinations
+interface ButtonStyleProps {
+  variant?: 'solid' | 'outline' | 'ghost';
+  action?: 'primary' | 'secondary' | 'positive' | 'negative';
+  size?: SizeVariant;
+  isDisabled?: boolean;
+  isLoading?: boolean;
+}
+```
+
+## 🔧 Utility Types
+
+### Common Utility Types
+```typescript
+// Make all properties optional
+type PartialUser = Partial<User>;
+
+// Pick specific properties
+type UserSummary = Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+
+// Omit specific properties
+type CreateUserData = Omit<User, 'id' | 'createdAt' | 'updatedAt'>;
+
+// Make specific properties required
+type UserWithRequiredEmail = User & Required<Pick<User, 'email'>>;
+
+// Extract array element type
+type ArrayElement<T> = T extends (infer U)[] ? U : never;
+type PostFromArray = ArrayElement<Post[]>; // Post
+
+// Function parameter and return types
+type LoginFunction = typeof authApi.login;
+type LoginParams = Parameters<LoginFunction>[0];
+type LoginReturn = ReturnType<LoginFunction>;
+```
+
+Always ensure proper type safety throughout the application to maintain code quality and prevent runtime errors.

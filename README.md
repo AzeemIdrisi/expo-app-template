@@ -24,7 +24,7 @@ The template includes comprehensive demos showcasing:
 - **Skeleton Loaders**: Loading states and placeholders
 - **Form Controls**: Complete form examples with validation
 - **API Integration**: Real-time data fetching examples
-- **Storage Management**: MMKV and state persistence demos
+- **Storage Management**: AsyncStorage and state persistence demos
 
 ## 🏗️ Architecture
 
@@ -195,7 +195,7 @@ const { setTheme } = useGlobalStore();
 setTheme('dark'); // 'light' | 'dark' | 'system'
 ```
 
-Themes are automatically applied to all Gluestack UI components and stored in MMKV for persistence.
+Themes are automatically applied to all Gluestack UI components and stored in AsyncStorage for persistence.
 
 ## 🔐 Authentication
 
@@ -292,7 +292,7 @@ eas build --platform all
 - Use lazy loading where appropriate
 
 ### Security
-- Store sensitive data in MMKV with encryption
+- Store sensitive data in AsyncStorage securely
 - Validate all user inputs
 - Implement proper authentication flows
 - Use HTTPS for all API calls
@@ -310,7 +310,7 @@ eas build --platform all
 - [Gluestack UI Documentation](https://ui.gluestack.io/)
 - [Zustand Documentation](https://github.com/pmndrs/zustand)
 - [Tanstack Query Documentation](https://tanstack.com/query)
-- [MMKV Documentation](https://github.com/mrousavy/react-native-mmkv)
+- [AsyncStorage Documentation](https://github.com/react-native-async-storage/async-storage)
 
 ## 🐛 Troubleshooting
 
