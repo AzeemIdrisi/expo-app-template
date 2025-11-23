@@ -1,6 +1,6 @@
-import React from "react";
-import ButtonDemoScreen from "@/screens/demo/ButtonDemoScreen";
+import React from 'react';
+import ButtonDemoScreen from '@/screens/demo/ButtonDemoScreen';
 
 export default function ButtonsDemo() {
-  return <ButtonDemoScreen />;
+	return <ButtonDemoScreen />;
 }

@@ -1,17 +1,22 @@
 # Production-Ready React Native Template
 
-A comprehensive, production-ready React Native template built with modern architecture and best practices. This template includes everything you need to kickstart your next mobile application with confidence.
+A comprehensive, production-ready React Native template built with modern
+architecture and best practices. This template includes everything you need to
+kickstart your next mobile application with confidence.
 
 ## 🚀 Features
 
-- **🎨 Modern UI Components**: Pre-built Gluestack UI components with dark mode support
+- **🎨 Modern UI Components**: Pre-built Gluestack UI components with dark mode
+  support
 - **🔐 Secure Storage**: AsyncStorage for reliable key-value storage
 - **🏪 State Management**: Zustand for simple, scalable state management
-- **🌐 API Integration**: Tanstack Query (React Query) with Axios for robust data fetching
+- **🌐 API Integration**: Tanstack Query (React Query) with Axios for robust
+  data fetching
 - **📱 Navigation**: Expo Router for file-based navigation
 - **🎯 TypeScript**: Full TypeScript support for better development experience
 - **🌙 Dark Mode**: Built-in dark mode support
-- **📊 Production Architecture**: Industry-standard folder structure and patterns
+- **📊 Production Architecture**: Industry-standard folder structure and
+  patterns
 
 ## 📱 Demo Features
 
@@ -72,12 +77,14 @@ The template includes comprehensive demos showcasing:
 ## 🛠️ Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone <your-repo-url>
    cd your-project-name
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    # or
@@ -85,6 +92,7 @@ The template includes comprehensive demos showcasing:
    ```
 
 3. **Start the development server**
+
    ```bash
    npm start
    # or
@@ -92,13 +100,14 @@ The template includes comprehensive demos showcasing:
    ```
 
 4. **Run on device/simulator**
+
    ```bash
    # iOS
    npm run ios
-   
+
    # Android
    npm run android
-   
+
    # Web
    npm run web
    ```
@@ -110,6 +119,7 @@ The template includes comprehensive demos showcasing:
 The template uses Zustand for state management with two main stores:
 
 #### Auth Store
+
 ```typescript
 import { useAuthStore } from '@/store/authStore';
 
@@ -117,6 +127,7 @@ const { user, isAuthenticated, login, logout } = useAuthStore();
 ```
 
 #### Global Store
+
 ```typescript
 import { useGlobalStore } from '@/store/globalStore';
 
@@ -128,8 +139,9 @@ const { settings, setTheme, setNotificationSettings } = useGlobalStore();
 The template includes a robust API client setup:
 
 #### Making API Calls
+
 ```typescript
-import { usePosts, useCreatePost } from '@/services/queries';
+import { useCreatePost, usePosts } from '@/services/queries';
 
 // Fetch data
 const { data: posts, isLoading, error } = usePosts();
@@ -140,13 +152,14 @@ createPost.mutate({ title: 'New Post', body: 'Content' });
 ```
 
 #### Custom API Services
+
 ```typescript
 // services/api/your-service.ts
 import { ApiClient } from './client';
 
 export const yourApi = {
-  getData: () => ApiClient.get('/your-endpoint'),
-  postData: (data: any) => ApiClient.post('/your-endpoint', data),
+	getData: () => ApiClient.get('/your-endpoint'),
+	postData: (data: any) => ApiClient.post('/your-endpoint', data),
 };
 ```
 
@@ -195,7 +208,8 @@ const { setTheme } = useGlobalStore();
 setTheme('dark'); // 'light' | 'dark' | 'system'
 ```
 
-Themes are automatically applied to all Gluestack UI components and stored in AsyncStorage for persistence.
+Themes are automatically applied to all Gluestack UI components and stored in
+AsyncStorage for persistence.
 
 ## 🔐 Authentication
 
@@ -214,7 +228,8 @@ login.mutate({ email: 'user@example.com', password: 'password' });
 logout.mutate();
 ```
 
-Authentication state is automatically persisted using AsyncStorage and synchronized across the app.
+Authentication state is automatically persisted using AsyncStorage and
+synchronized across the app.
 
 ## 📱 Navigation
 
@@ -250,9 +265,9 @@ Create environment-specific configuration:
 ```typescript
 // config/env.ts
 export const config = {
-  API_BASE_URL: process.env.EXPO_PUBLIC_API_URL || 'https://api.example.com',
-  APP_NAME: 'Your App Name',
-  VERSION: '1.0.0',
+	API_BASE_URL: process.env.EXPO_PUBLIC_API_URL || 'https://api.example.com',
+	APP_NAME: 'Your App Name',
+	VERSION: '1.0.0',
 };
 ```
 
@@ -280,24 +295,28 @@ eas build --platform all
 ## 🤝 Best Practices
 
 ### Code Organization
+
 - Keep components small and focused
 - Use custom hooks for business logic
 - Implement proper error boundaries
 - Follow TypeScript best practices
 
 ### Performance
+
 - Use React Query for data caching
 - Implement proper loading states
 - Optimize images and assets
 - Use lazy loading where appropriate
 
 ### Security
+
 - Store sensitive data in AsyncStorage securely
 - Validate all user inputs
 - Implement proper authentication flows
 - Use HTTPS for all API calls
 
 ### Testing
+
 - Write unit tests for utilities and hooks
 - Test component behavior and user interactions
 - Mock API calls in tests
@@ -329,7 +348,8 @@ eas build --platform all
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
+for details.
 
 ## 🙏 Acknowledgments
 

@@ -1,6 +1,6 @@
-import React from "react";
-import InputDemoScreen from "@/screens/demo/InputDemoScreen";
+import React from 'react';
+import InputDemoScreen from '@/screens/demo/InputDemoScreen';
 
 export default function InputsDemo() {
-  return <InputDemoScreen />;
+	return <InputDemoScreen />;
 }

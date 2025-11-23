@@ -1,6 +1,6 @@
-import React from "react";
-import DemoListScreen from "@/screens/demo/DemoListScreen";
+import React from 'react';
+import DemoListScreen from '@/screens/demo/DemoListScreen';
 
 export default function DemoIndexScreen() {
-  return <DemoListScreen />;
+	return <DemoListScreen />;
 }

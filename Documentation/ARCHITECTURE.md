@@ -1,10 +1,12 @@
 # Architecture Guide
 
-This document outlines the architectural decisions, patterns, and best practices used in this React Native template.
+This document outlines the architectural decisions, patterns, and best practices
+used in this React Native template.
 
 ## 🏗️ Overall Architecture
 
-The template follows a **layered architecture** with clear separation of concerns:
+The template follows a **layered architecture** with clear separation of
+concerns:
 
 ```
 ┌─────────────────────────────────────┐
@@ -52,19 +54,20 @@ App Root
 - **Error Boundaries**: Wrap components that might fail
 
 Example component structure:
+
 ```typescript
 interface ComponentProps {
-  title: string;
-  onPress?: () => void;
-  variant?: 'primary' | 'secondary';
+	title: string;
+	onPress?: () => void;
+	variant?: 'primary' | 'secondary';
 }
 
-export default function MyComponent({ 
-  title, 
-  onPress, 
-  variant = 'primary' 
+export default function MyComponent({
+	title,
+	onPress,
+	variant = 'primary',
 }: ComponentProps) {
-  // Component implementation
+	// Component implementation
 }
 ```
 
@@ -75,17 +78,18 @@ export default function MyComponent({
 We use **Zustand** for state management with the following patterns:
 
 #### Store Structure
+
 ```typescript
 interface StoreState {
-  // State properties
-  data: DataType;
-  isLoading: boolean;
-  error: string | null;
-  
-  // Actions
-  fetchData: () => Promise<void>;
-  updateData: (data: DataType) => void;
-  clearError: () => void;
+	// State properties
+	data: DataType;
+	isLoading: boolean;
+	error: string | null;
+
+	// Actions
+	fetchData: () => Promise<void>;
+	updateData: (data: DataType) => void;
+	clearError: () => void;
 }
 ```
 
@@ -335,4 +339,5 @@ Source Code → Build → Test → Package → Deploy → Monitor
 3. **Production**: Live application environment
 4. **Preview**: Feature branch previews
 
-This architecture provides a solid foundation for building scalable, maintainable React Native applications while following industry best practices.
+This architecture provides a solid foundation for building scalable,
+maintainable React Native applications while following industry best practices.
