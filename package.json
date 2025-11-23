@@ -10,7 +10,8 @@
     "test": "jest --watchAll",
     "prepare": "husky",
     "update-expo": "expo install expo@latest",
-    "update-deps": "expo install --fix"
+    "update-deps": "expo install --fix",
+    "lint": "expo lint"
   },
   "jest": {
     "preset": "jest-expo"
@@ -57,6 +58,8 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@types/react": "~19.1.10",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~10.0.0",
     "husky": "^9.1.7",
     "jest": "^29.2.1",
     "jest-expo": "~54.0.13",
