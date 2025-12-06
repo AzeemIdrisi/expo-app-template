@@ -56,7 +56,7 @@ const demoItems: DemoItem[] = [
 	{
 		id: 'storage-demo',
 		title: 'Storage & State',
-		description: 'AsyncStorage and Zustand state management',
+		description: 'MMKV and Zustand state management',
 		route: '/demo/storage',
 	},
 ];

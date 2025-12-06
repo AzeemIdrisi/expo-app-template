@@ -311,27 +311,27 @@ export default function MyForm() {
 }
 ```
 
-## 💾 AsyncStorage Usage
+## 💾 MMKV Usage
 
 ### Storage Service Patterns
 ```typescript
-import { StorageService } from '@/services/storage/asyncStorage';
+import { StorageService } from '@/services/storage/storageService';
 
-// Store data (async)
-await StorageService.set('user_preferences', { theme: 'dark', notifications: true });
+// Store data (synchronous - no await needed)
+StorageService.set('user_preferences', { theme: 'dark', notifications: true });
 
-// Retrieve data (async)
-const preferences = await StorageService.get('user_preferences');
+// Retrieve data (synchronous - no await needed)
+const preferences = StorageService.get('user_preferences');
 
-// Auth-specific storage (async)
-await StorageService.setAuthToken('your-jwt-token');
-const token = await StorageService.getAuthToken();
+// Auth-specific storage (synchronous - no await needed)
+StorageService.setAuthToken('your-jwt-token');
+const token = StorageService.getAuthToken();
 
-// Remove data (async)
-await StorageService.remove('temporary_data');
+// Remove data (synchronous - no await needed)
+StorageService.remove('temporary_data');
 
-// Clear all data (async)
-await StorageService.clear();
+// Clear all data (synchronous - no await needed)
+StorageService.clear();
 ```
 
 ## ⚡ Performance Optimization

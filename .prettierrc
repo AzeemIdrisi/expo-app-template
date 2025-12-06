@@ -12,7 +12,10 @@
 	"arrowParens": "always",
 	"endOfLine": "lf",
 	"proseWrap": "always",
-	"plugins": ["@trivago/prettier-plugin-sort-imports"],
+	"plugins": [
+		"@trivago/prettier-plugin-sort-imports",
+		"prettier-plugin-tailwindcss"
+	],
 	"importOrder": [
 		"^react$",
 		"^react-native$",

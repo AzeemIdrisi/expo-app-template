@@ -15,7 +15,7 @@ This is a production-ready React Native template with modern architecture and be
 - **TypeScript**: Type-safe JavaScript
 - **Gluestack UI**: Modern, accessible UI components
 - **Zustand**: Lightweight state management
-- **AsyncStorage**: Reliable persistent key-value storage
+- **MMKV**: Fast, synchronous persistent key-value storage
 - **Tanstack Query**: Data synchronization and caching
 - **Axios**: HTTP client for API requests
 - **Expo Router**: File-based navigation
@@ -36,7 +36,7 @@ This is a production-ready React Native template with modern architecture and be
 │   ├── api/           # API client and endpoints
 │   ├── auth/          # Authentication services
 │   ├── queries/       # Tanstack Query hooks and configuration
-│   └── storage/       # Storage services (AsyncStorage)
+│   └── storage/       # Storage services (MMKV)
 ├── store/             # State management (Zustand)
 │   ├── authStore/     # Authentication state
 │   └── globalStore/   # Global app state
@@ -98,7 +98,7 @@ interface StoreState {
 - **Slice Pattern**: Separate stores by domain (auth, user, app)
 - **Immutable Updates**: Always return new state objects
 - **Async Actions**: Handle loading and error states
-- **Persistence**: Use AsyncStorage for critical state persistence
+- **Persistence**: Use MMKV for critical state persistence
 - **Subscriptions**: Use selectors to prevent unnecessary re-renders
 
 ## 🌐 API Integration
@@ -120,21 +120,21 @@ const createPost = useCreatePost();
 createPost.mutate({ title: 'New Post', body: 'Content' });
 ```
 
-## 💾 Storage with AsyncStorage
+## 💾 Storage with MMKV
 
 ### Storage Service Usage
 ```typescript
-import { StorageService } from '@/services/storage/asyncStorage';
+import { StorageService } from '@/services/storage/storageService';
 
-// Store data (async)
-await StorageService.set('key', { data: 'value' });
+// Store data (synchronous - no await needed)
+StorageService.set('key', { data: 'value' });
 
-// Retrieve data (async)
-const data = await StorageService.get('key');
+// Retrieve data (synchronous - no await needed)
+const data = StorageService.get('key');
 
-// Auth-specific storage (async)
-await StorageService.setAuthToken('your-token');
-const token = await StorageService.getAuthToken();
+// Auth-specific storage (synchronous - no await needed)
+StorageService.setAuthToken('your-token');
+const token = StorageService.getAuthToken();
 ```
 
 ## 🎨 UI Components with Gluestack

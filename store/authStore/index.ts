@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { StorageService } from '../../services/storage/asyncStorage';
+import { StorageService } from '../../services/storage/storageService';
 import { AuthState, User } from '../../types/auth.types';
 
 interface AuthStore extends AuthState {
@@ -26,14 +26,14 @@ export const useAuthStore = create<AuthStore>()(
 		error: null,
 
 		// Actions
-		login: async (
+		login: (
 			user: User,
 			tokens: { accessToken: string; refreshToken: string }
 		) => {
-			// Store tokens securely in AsyncStorage
-			await StorageService.setAuthToken(tokens.accessToken);
-			await StorageService.setRefreshToken(tokens.refreshToken);
-			await StorageService.setUserData(user);
+			// Store tokens securely in MMKV
+			StorageService.setAuthToken(tokens.accessToken);
+			StorageService.setRefreshToken(tokens.refreshToken);
+			StorageService.setUserData(user);
 
 			set({
 				user,
@@ -43,9 +43,9 @@ export const useAuthStore = create<AuthStore>()(
 			});
 		},
 
-		logout: async () => {
+		logout: () => {
 			// Clear all auth data from storage
-			await StorageService.clearAuthData();
+			StorageService.clearAuthData();
 
 			set({
 				user: null,
@@ -55,8 +55,8 @@ export const useAuthStore = create<AuthStore>()(
 			});
 		},
 
-		setUser: async (user: User) => {
-			await StorageService.setUserData(user);
+		setUser: (user: User) => {
+			StorageService.setUserData(user);
 			set({ user });
 		},
 
@@ -72,10 +72,10 @@ export const useAuthStore = create<AuthStore>()(
 			set({ error: null });
 		},
 
-		initializeAuth: async () => {
+		initializeAuth: () => {
 			try {
-				const token = await StorageService.getAuthToken();
-				const userData = await StorageService.getUserData<User>();
+				const token = StorageService.getAuthToken();
+				const userData = StorageService.getUserData<User>();
 
 				if (token && userData) {
 					set({

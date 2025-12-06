@@ -1,6 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { ApiError, ApiResponse } from '../../types/api.types';
-import { StorageService } from '../storage/asyncStorage';
+import { StorageService } from '../storage/storageService';
 
 /**
  * API Client Configuration
@@ -26,8 +26,8 @@ const apiClient: AxiosInstance = axios.create({
  * Automatically adds auth token to requests
  */
 apiClient.interceptors.request.use(
-	async (config) => {
-		const token = await StorageService.getAuthToken();
+	(config) => {
+		const token = StorageService.getAuthToken();
 
 		if (token) {
 			config.headers.Authorization = `Bearer ${token}`;
@@ -88,7 +88,7 @@ apiClient.interceptors.response.use(
 			originalRequest._retry = true;
 
 			try {
-				const refreshToken = await StorageService.getRefreshToken();
+				const refreshToken = StorageService.getRefreshToken();
 
 				if (refreshToken) {
 					// Attempt to refresh token
@@ -97,7 +97,7 @@ apiClient.interceptors.response.use(
 					});
 
 					const { accessToken } = response.data;
-					await StorageService.setAuthToken(accessToken);
+					StorageService.setAuthToken(accessToken);
 
 					// Retry original request with new token
 					originalRequest.headers.Authorization = `Bearer ${accessToken}`;
@@ -108,7 +108,7 @@ apiClient.interceptors.response.use(
 			}
 
 			// If refresh fails or no refresh token, logout user
-			await StorageService.clearAuthData();
+			StorageService.clearAuthData();
 
 			// You can dispatch a logout action here if needed
 			// For now, we'll just clear the storage

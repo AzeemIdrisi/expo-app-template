@@ -88,12 +88,12 @@ interface StoreState {
 1. **Slice Pattern**: Separate stores by domain (auth, user, app)
 2. **Immutable Updates**: Always return new state objects
 3. **Async Actions**: Handle loading and error states
-4. **Persistence**: Use AsyncStorage for critical state persistence
+4. **Persistence**: Use MMKV for critical state persistence
 5. **Subscriptions**: Use selectors to prevent unnecessary re-renders
 
 ### State Persistence Strategy
 ```typescript
-// Critical state (persisted with AsyncStorage)
+// Critical state (persisted with MMKV)
 - Authentication data
 - User preferences
 - App settings
@@ -124,7 +124,7 @@ Component → Hook → Service → API Client → Server
 
 ### Data Caching Strategy
 - **React Query**: Server state caching and synchronization
-- **AsyncStorage**: Persistent local storage
+- **MMKV**: Fast, synchronous persistent local storage
 - **Memory**: Component-level temporary state
 
 ## 🔐 Security Architecture
@@ -133,11 +133,11 @@ Component → Hook → Service → API Client → Server
 ```
 User Login → API Call → Token Storage → State Update → Route Protection
      ↓           ↓           ↓             ↓              ↓
-   Form → Validation → AsyncStorage → Zustand → Navigation Guard
+   Form → Validation → MMKV → Zustand → Navigation Guard
 ```
 
 ### Security Measures
-1. **Token Storage**: Secure AsyncStorage storage
+1. **Token Storage**: Secure MMKV storage
 2. **API Security**: Automatic token injection
 3. **Route Protection**: Authentication guards
 4. **Data Validation**: Input sanitization

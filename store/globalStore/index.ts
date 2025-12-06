@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
-import { StorageService } from '../../services/storage/asyncStorage';
+import { StorageService } from '../../services/storage/storageService';
 import { AppSettings, GlobalState, ThemeMode } from '../../types/app.types';
 
 interface GlobalStore extends GlobalState {
@@ -33,24 +33,24 @@ export const useGlobalStore = create<GlobalStore>()(
 		networkStatus: 'online',
 
 		// Actions
-		setTheme: async (theme: ThemeMode) => {
+		setTheme: (theme: ThemeMode) => {
 			const newSettings = { ...get().settings, theme };
-			await StorageService.set('app_settings', newSettings);
-			await StorageService.setTheme(theme);
+			StorageService.set('app_settings', newSettings);
+			StorageService.setTheme(theme);
 			set({ settings: newSettings });
 		},
 
-		setLanguage: async (language: string) => {
+		setLanguage: (language: string) => {
 			const newSettings = { ...get().settings, language };
-			await StorageService.set('app_settings', newSettings);
+			StorageService.set('app_settings', newSettings);
 			set({ settings: newSettings });
 		},
 
-		setNotificationSettings: async (
+		setNotificationSettings: (
 			notifications: AppSettings['notifications']
 		) => {
 			const newSettings = { ...get().settings, notifications };
-			await StorageService.set('app_settings', newSettings);
+			StorageService.set('app_settings', newSettings);
 			set({ settings: newSettings });
 		},
 
@@ -58,18 +58,18 @@ export const useGlobalStore = create<GlobalStore>()(
 			set({ networkStatus: status });
 		},
 
-		completeOnboarding: async () => {
-			await StorageService.setOnboardingCompleted(true);
+		completeOnboarding: () => {
+			StorageService.setOnboardingCompleted(true);
 			set({ isOnboarding: false });
 		},
 
-		initializeApp: async () => {
+		initializeApp: () => {
 			try {
 				// Load settings from storage
 				const savedSettings =
-					await StorageService.get<AppSettings>('app_settings');
+					StorageService.get<AppSettings>('app_settings');
 				const isOnboardingCompleted =
-					await StorageService.isOnboardingCompleted();
+					StorageService.isOnboardingCompleted();
 
 				set({
 					settings: savedSettings || defaultSettings,

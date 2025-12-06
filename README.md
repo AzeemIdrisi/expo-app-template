@@ -8,7 +8,7 @@ kickstart your next mobile application with confidence.
 
 - **🎨 Modern UI Components**: Pre-built Gluestack UI components with dark mode
   support
-- **🔐 Secure Storage**: AsyncStorage for reliable key-value storage
+- **🔐 Secure Storage**: MMKV for fast, synchronous key-value storage
 - **🏪 State Management**: Zustand for simple, scalable state management
 - **🌐 API Integration**: Tanstack Query (React Query) with Axios for robust
   data fetching
@@ -29,7 +29,7 @@ The template includes comprehensive demos showcasing:
 - **Skeleton Loaders**: Loading states and placeholders
 - **Form Controls**: Complete form examples with validation
 - **API Integration**: Real-time data fetching examples
-- **Storage Management**: AsyncStorage and state persistence demos
+- **Storage Management**: MMKV and state persistence demos
 
 ## 🏗️ Architecture
 
@@ -50,7 +50,7 @@ The template includes comprehensive demos showcasing:
 │   ├── api/           # API client and endpoints
 │   ├── auth/          # Authentication services
 │   ├── queries/       # Tanstack Query hooks and configuration
-│   └── storage/       # Storage services (AsyncStorage)
+│   └── storage/       # Storage services (MMKV)
 ├── store/             # State management (Zustand)
 │   ├── authStore/     # Authentication state
 │   └── globalStore/   # Global app state
@@ -69,7 +69,7 @@ The template includes comprehensive demos showcasing:
 - **TypeScript**: Type-safe JavaScript
 - **Gluestack UI**: Modern, accessible UI components
 - **Zustand**: Lightweight state management
-- **AsyncStorage**: Reliable persistent key-value storage
+- **MMKV**: Fast, synchronous persistent key-value storage
 - **Tanstack Query**: Data synchronization and caching
 - **Axios**: HTTP client for API requests
 - **Expo Router**: File-based navigation
@@ -165,20 +165,20 @@ export const yourApi = {
 
 ### Storage
 
-The template uses AsyncStorage for reliable, persistent storage:
+The template uses MMKV for fast, synchronous persistent storage:
 
 ```typescript
-import { StorageService } from '@/services/storage/asyncStorage';
+import { StorageService } from '@/services/storage/storageService';
 
-// Store data (async)
-await StorageService.set('key', { data: 'value' });
+// Store data (synchronous - no await needed)
+StorageService.set('key', { data: 'value' });
 
-// Retrieve data (async)
-const data = await StorageService.get('key');
+// Retrieve data (synchronous - no await needed)
+const data = StorageService.get('key');
 
-// Auth-specific storage (async)
-await StorageService.setAuthToken('your-token');
-const token = await StorageService.getAuthToken();
+// Auth-specific storage (synchronous - no await needed)
+StorageService.setAuthToken('your-token');
+const token = StorageService.getAuthToken();
 ```
 
 ### Components
@@ -209,7 +209,7 @@ setTheme('dark'); // 'light' | 'dark' | 'system'
 ```
 
 Themes are automatically applied to all Gluestack UI components and stored in
-AsyncStorage for persistence.
+MMKV for persistence.
 
 ## 🔐 Authentication
 
@@ -228,7 +228,7 @@ login.mutate({ email: 'user@example.com', password: 'password' });
 logout.mutate();
 ```
 
-Authentication state is automatically persisted using AsyncStorage and
+Authentication state is automatically persisted using MMKV and
 synchronized across the app.
 
 ## 📱 Navigation
@@ -310,7 +310,7 @@ eas build --platform all
 
 ### Security
 
-- Store sensitive data in AsyncStorage securely
+- Store sensitive data in MMKV securely
 - Validate all user inputs
 - Implement proper authentication flows
 - Use HTTPS for all API calls
@@ -329,7 +329,7 @@ eas build --platform all
 - [Gluestack UI Documentation](https://ui.gluestack.io/)
 - [Zustand Documentation](https://github.com/pmndrs/zustand)
 - [Tanstack Query Documentation](https://tanstack.com/query)
-- [AsyncStorage Documentation](https://github.com/react-native-async-storage/async-storage)
+- [MMKV Documentation](https://github.com/mrousavy/react-native-mmkv)
 
 ## 🐛 Troubleshooting
 

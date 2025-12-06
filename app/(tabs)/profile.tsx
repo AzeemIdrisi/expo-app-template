@@ -158,7 +158,7 @@ export default function ProfileScreen() {
 
 					<View>
 						{[
-							'🔐 Secure authentication with AsyncStorage',
+							'🔐 Secure authentication with MMKV',
 							'👤 User profile management',
 							'🔄 State synchronization with Zustand',
 							'📱 Responsive design for all screen sizes',

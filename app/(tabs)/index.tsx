@@ -122,7 +122,7 @@ export default function HomeScreen() {
 					<View>
 						{[
 							'🎨 Gluestack UI Components',
-							'🔐 AsyncStorage Persistent Storage',
+							'🔐 MMKV Persistent Storage',
 							'🏪 Zustand State Management',
 							'🌐 Tanstack Query (React Query)',
 							'📱 Expo Router Navigation',

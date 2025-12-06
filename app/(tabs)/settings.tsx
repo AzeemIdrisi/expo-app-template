@@ -1,15 +1,15 @@
 import React from 'react';
 import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 import { Button, ButtonText } from '@/components/ui/button';
-import { StorageService } from '@/services/storage/asyncStorage';
+import { StorageService } from '@/services/storage/storageService';
 import { useGlobalStore } from '@/store/globalStore';
 
 export default function SettingsScreen() {
 	const { settings, setTheme, setNotificationSettings } = useGlobalStore();
 
-	const handleThemeChange = async (theme: 'light' | 'dark' | 'system') => {
+	const handleThemeChange = (theme: 'light' | 'dark' | 'system') => {
 		try {
-			await setTheme(theme);
+			setTheme(theme);
 			Alert.alert(
 				'Theme Updated',
 				`Theme changed to ${theme}. Current theme: ${settings.theme}`
@@ -238,7 +238,7 @@ export default function SettingsScreen() {
 						{[
 							'🎨 Dynamic theme switching with system preference',
 							'🔔 Granular notification controls',
-							'💾 AsyncStorage persistent storage management',
+							'💾 MMKV persistent storage management',
 							'🧹 Cache management and cleanup',
 							'📊 App information and diagnostics',
 							'🔧 Advanced configuration options',

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Input, InputField } from '@/components/ui/input';
-import { StorageService } from '@/services/storage/asyncStorage';
+import { StorageService } from '@/services/storage/storageService';
 import { useAuthStore } from '@/store/authStore';
 import { useGlobalStore } from '@/store/globalStore';
 
@@ -14,14 +14,14 @@ export default function StorageDemo() {
 	const { user, isAuthenticated } = useAuthStore();
 	const { settings, setTheme } = useGlobalStore();
 
-	const handleStoreValue = async () => {
+	const handleStoreValue = () => {
 		if (!testKey.trim() || !testValue.trim()) {
 			Alert.alert('Error', 'Please enter both key and value');
 			return;
 		}
 
 		try {
-			await StorageService.set(testKey, testValue);
+			StorageService.set(testKey, testValue);
 			Alert.alert('Success', 'Value stored successfully!');
 			setTestKey('');
 			setTestValue('');
@@ -30,14 +30,14 @@ export default function StorageDemo() {
 		}
 	};
 
-	const handleRetrieveValue = async () => {
+	const handleRetrieveValue = () => {
 		if (!testKey.trim()) {
 			Alert.alert('Error', 'Please enter a key to retrieve');
 			return;
 		}
 
 		try {
-			const value = await StorageService.get(testKey);
+			const value = StorageService.get(testKey);
 			if (value !== null) {
 				setStoredValue(JSON.stringify(value, null, 2));
 				Alert.alert('Success', 'Value retrieved successfully!');
@@ -50,7 +50,7 @@ export default function StorageDemo() {
 		}
 	};
 
-	const handleClearStorage = async () => {
+	const handleClearStorage = () => {
 		Alert.alert(
 			'Confirm Clear',
 			'This will clear ALL stored data. Are you sure?',
@@ -59,9 +59,9 @@ export default function StorageDemo() {
 				{
 					text: 'Clear All',
 					style: 'destructive',
-					onPress: async () => {
+					onPress: () => {
 						try {
-							await StorageService.clear();
+							StorageService.clear();
 							setStoredValue('');
 							Alert.alert('Success', 'All storage cleared!');
 						} catch (error) {
@@ -86,13 +86,13 @@ export default function StorageDemo() {
 					Storage & State
 				</Text>
 				<Text className='text-lg text-typography-600 mb-6'>
-					AsyncStorage and Zustand state management
+					MMKV and Zustand state management
 				</Text>
 
 				{/* Storage Test Section */}
 				<View className='mb-8'>
 					<Text className='text-xl font-semibold text-typography-900 mb-4'>
-						AsyncStorage Test
+						MMKV Storage Test
 					</Text>
 
 					<View>
@@ -200,7 +200,7 @@ export default function StorageDemo() {
 						💾 Storage Features
 					</Text>
 					<Text className='text-blue-700'>
-						• AsyncStorage for persistent data{'\n'}• Automatic JSON
+						• MMKV for fast, synchronous persistent data{'\n'}• Automatic JSON
 						serialization/deserialization{'\n'}• Error handling and logging
 						{'\n'}• Type-safe storage operations{'\n'}• Secure token storage
 						methods{'\n'}• App settings persistence
