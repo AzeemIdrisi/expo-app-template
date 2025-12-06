@@ -7,6 +7,6 @@ module.exports = defineConfig([
 	expoConfig,
 	eslintPluginPrettierRecommended,
 	{
-		ignores: ['dist/*', 'node_modules', 'components/ui/*'],
+		ignores: ['dist/*', 'node_modules', 'components/ui/*', '**/__tests__/**'],
 	},
 ]);

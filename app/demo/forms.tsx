@@ -61,17 +61,17 @@ export default function FormsDemo() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-2'>
+				<Text className='mb-2 text-3xl font-bold text-typography-900'>
 					Form Components
 				</Text>
-				<Text className='text-lg text-typography-600 mb-6'>
+				<Text className='mb-6 text-lg text-typography-600'>
 					Complete form examples with validation
 				</Text>
 
 				<View>
 					{/* First Name */}
 					<FormControl isInvalid={!!errors.firstName} className='mb-4'>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							First Name *
 						</Text>
 						<Input isInvalid={!!errors.firstName}>
@@ -85,7 +85,7 @@ export default function FormsDemo() {
 							/>
 						</Input>
 						{errors.firstName && (
-							<Text className='text-sm text-error-600 mt-1'>
+							<Text className='mt-1 text-sm text-error-600'>
 								{errors.firstName}
 							</Text>
 						)}
@@ -93,7 +93,7 @@ export default function FormsDemo() {
 
 					{/* Last Name */}
 					<FormControl className='mb-4'>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							Last Name
 						</Text>
 						<Input>
@@ -110,7 +110,7 @@ export default function FormsDemo() {
 
 					{/* Email */}
 					<FormControl isInvalid={!!errors.email} className='mb-4'>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							Email Address *
 						</Text>
 						<Input isInvalid={!!errors.email}>
@@ -126,7 +126,7 @@ export default function FormsDemo() {
 							/>
 						</Input>
 						{errors.email && (
-							<Text className='text-sm text-error-600 mt-1'>
+							<Text className='mt-1 text-sm text-error-600'>
 								{errors.email}
 							</Text>
 						)}
@@ -134,7 +134,7 @@ export default function FormsDemo() {
 
 					{/* Phone */}
 					<FormControl className='mb-4'>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							Phone Number
 						</Text>
 						<Input>
@@ -152,7 +152,7 @@ export default function FormsDemo() {
 
 					{/* Password */}
 					<FormControl isInvalid={!!errors.password} className='mb-4'>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							Password *
 						</Text>
 						<Input isInvalid={!!errors.password}>
@@ -167,7 +167,7 @@ export default function FormsDemo() {
 							/>
 						</Input>
 						{errors.password && (
-							<Text className='text-sm text-error-600 mt-1'>
+							<Text className='mt-1 text-sm text-error-600'>
 								{errors.password}
 							</Text>
 						)}
@@ -175,7 +175,7 @@ export default function FormsDemo() {
 
 					{/* Confirm Password */}
 					<FormControl isInvalid={!!errors.confirmPassword}>
-						<Text className='text-base font-medium text-typography-700 mb-2'>
+						<Text className='mb-2 text-base font-medium text-typography-700'>
 							Confirm Password *
 						</Text>
 						<Input isInvalid={!!errors.confirmPassword}>
@@ -190,7 +190,7 @@ export default function FormsDemo() {
 							/>
 						</Input>
 						{errors.confirmPassword && (
-							<Text className='text-sm text-error-600 mt-1'>
+							<Text className='mt-1 text-sm text-error-600'>
 								{errors.confirmPassword}
 							</Text>
 						)}
@@ -202,8 +202,8 @@ export default function FormsDemo() {
 					</Button>
 				</View>
 
-				<View className='mt-8 p-4 bg-purple-50 rounded-xl border border-purple-200'>
-					<Text className='text-lg font-semibold text-purple-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-purple-200 bg-purple-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-purple-800'>
 						📝 Form Best Practices
 					</Text>
 					<Text className='text-purple-700'>

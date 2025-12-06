@@ -24,10 +24,10 @@ export default function HomeScreen() {
 			<View className='p-6'>
 				{/* Header Section */}
 				<View className='mb-8'>
-					<Text className='text-4xl font-bold text-typography-900 mb-2'>
+					<Text className='mb-2 text-4xl font-bold text-typography-900'>
 						Welcome to Your App! 👋
 					</Text>
-					<Text className='text-lg text-typography-600 mb-4'>
+					<Text className='mb-4 text-lg text-typography-600'>
 						This is a production-ready React Native template with modern
 						architecture
 					</Text>
@@ -39,8 +39,8 @@ export default function HomeScreen() {
 
 				{/* Status Cards */}
 				<View className='mb-8'>
-					<View className='bg-primary-50 p-4 rounded-xl border border-primary-200 mb-4'>
-						<Text className='text-lg font-semibold text-primary-800 mb-1'>
+					<View className='mb-4 rounded-xl border border-primary-200 bg-primary-50 p-4'>
+						<Text className='mb-1 text-lg font-semibold text-primary-800'>
 							Authentication Status
 						</Text>
 						<Text className='text-primary-700'>
@@ -50,8 +50,8 @@ export default function HomeScreen() {
 						</Text>
 					</View>
 
-					<View className='bg-green-50 p-4 rounded-xl border border-green-200 mb-4'>
-						<Text className='text-lg font-semibold text-green-800 mb-1'>
+					<View className='mb-4 rounded-xl border border-green-200 bg-green-50 p-4'>
+						<Text className='mb-1 text-lg font-semibold text-green-800'>
 							Network Status
 						</Text>
 						<Text className='text-green-700'>
@@ -60,8 +60,8 @@ export default function HomeScreen() {
 						</Text>
 					</View>
 
-					<View className='bg-blue-50 p-4 rounded-xl border border-blue-200'>
-						<Text className='text-lg font-semibold text-blue-800 mb-1'>
+					<View className='rounded-xl border border-blue-200 bg-blue-50 p-4'>
+						<Text className='mb-1 text-lg font-semibold text-blue-800'>
 							Theme Settings
 						</Text>
 						<Text className='text-blue-700'>
@@ -72,18 +72,18 @@ export default function HomeScreen() {
 
 				{/* API Demo Section */}
 				<View className='mb-8'>
-					<Text className='text-2xl font-bold text-typography-900 mb-4'>
+					<Text className='mb-4 text-2xl font-bold text-typography-900'>
 						API Integration Demo
 					</Text>
 
 					{isLoading && (
-						<View className='bg-background-50 p-4 rounded-xl border border-border-200'>
+						<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
 							<Text className='text-typography-600'>Loading posts...</Text>
 						</View>
 					)}
 
 					{error && (
-						<View className='bg-error-50 p-4 rounded-xl border border-error-200'>
+						<View className='rounded-xl border border-error-200 bg-error-50 p-4'>
 							<Text className='text-error-700'>Error loading posts</Text>
 						</View>
 					)}
@@ -93,20 +93,20 @@ export default function HomeScreen() {
 							{posts.slice(0, 3).map((post: any) => (
 								<View
 									key={post.id}
-									className='bg-background-50 p-4 rounded-xl border border-border-200 mb-3'
+									className='border-border-200 mb-3 rounded-xl border bg-background-50 p-4'
 								>
-									<Text className='font-semibold text-typography-900 mb-1'>
+									<Text className='mb-1 font-semibold text-typography-900'>
 										{post.title}
 									</Text>
 									<Text
-										className='text-typography-600 text-sm'
+										className='text-sm text-typography-600'
 										numberOfLines={2}
 									>
 										{post.body}
 									</Text>
 								</View>
 							))}
-							<Text className='text-sm text-typography-500 text-center mt-2'>
+							<Text className='mt-2 text-center text-sm text-typography-500'>
 								Showing first 3 of {posts.length} posts
 							</Text>
 						</View>
@@ -115,8 +115,8 @@ export default function HomeScreen() {
 
 				{/* Features Overview */}
 				<View className='mb-8'>
-					<Text className='text-2xl font-bold text-typography-900 mb-4'>
-						What's Included
+					<Text className='mb-4 text-2xl font-bold text-typography-900'>
+						What&apos;s Included
 					</Text>
 
 					<View>
@@ -132,7 +132,7 @@ export default function HomeScreen() {
 						].map((feature, index) => (
 							<View
 								key={index}
-								className='bg-background-50 p-3 rounded-lg border border-border-200 mb-3'
+								className='border-border-200 mb-3 rounded-lg border bg-background-50 p-3'
 							>
 								<Text className='text-typography-800'>{feature}</Text>
 							</View>
@@ -142,7 +142,7 @@ export default function HomeScreen() {
 
 				{/* Quick Actions */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-2'>
+					<Text className='mb-2 text-xl font-semibold text-typography-900'>
 						Quick Actions
 					</Text>
 

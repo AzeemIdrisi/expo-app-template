@@ -32,21 +32,21 @@ export default function ProfileScreen() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-6'>
+				<Text className='mb-6 text-3xl font-bold text-typography-900'>
 					Profile
 				</Text>
 
 				{isAuthenticated ? (
 					<View>
 						{/* User Info */}
-						<View className='bg-background-50 p-4 rounded-xl border border-border-200 mb-6'>
-							<Text className='text-xl font-semibold text-typography-900 mb-4'>
+						<View className='border-border-200 mb-6 rounded-xl border bg-background-50 p-4'>
+							<Text className='mb-4 text-xl font-semibold text-typography-900'>
 								User Information
 							</Text>
 
 							<View>
 								<View className='mb-4'>
-									<Text className='text-sm font-medium text-typography-700 mb-1'>
+									<Text className='mb-1 text-sm font-medium text-typography-700'>
 										First Name
 									</Text>
 									<Input>
@@ -59,7 +59,7 @@ export default function ProfileScreen() {
 								</View>
 
 								<View className='mb-4'>
-									<Text className='text-sm font-medium text-typography-700 mb-1'>
+									<Text className='mb-1 text-sm font-medium text-typography-700'>
 										Last Name
 									</Text>
 									<Input>
@@ -72,7 +72,7 @@ export default function ProfileScreen() {
 								</View>
 
 								<View className='mb-4'>
-									<Text className='text-sm font-medium text-typography-700 mb-1'>
+									<Text className='mb-1 text-sm font-medium text-typography-700'>
 										Email
 									</Text>
 									<Input>
@@ -85,7 +85,7 @@ export default function ProfileScreen() {
 								</View>
 
 								<View>
-									<Text className='text-sm font-medium text-typography-700 mb-1'>
+									<Text className='mb-1 text-sm font-medium text-typography-700'>
 										Role
 									</Text>
 									<Input>
@@ -122,11 +122,11 @@ export default function ProfileScreen() {
 					</View>
 				) : (
 					<View>
-						<View className='bg-background-50 p-6 rounded-xl border border-border-200 text-center mb-6'>
-							<Text className='text-lg font-semibold text-typography-900 mb-2 text-center'>
+						<View className='border-border-200 mb-6 rounded-xl border bg-background-50 p-6 text-center'>
+							<Text className='mb-2 text-center text-lg font-semibold text-typography-900'>
 								Not Authenticated
 							</Text>
-							<Text className='text-typography-600 mb-4 text-center'>
+							<Text className='mb-4 text-center text-typography-600'>
 								Please login to view your profile
 							</Text>
 
@@ -138,8 +138,8 @@ export default function ProfileScreen() {
 						</View>
 
 						{/* Demo Login Info */}
-						<View className='bg-blue-50 p-4 rounded-xl border border-blue-200'>
-							<Text className='text-lg font-semibold text-blue-800 mb-2'>
+						<View className='rounded-xl border border-blue-200 bg-blue-50 p-4'>
+							<Text className='mb-2 text-lg font-semibold text-blue-800'>
 								💡 Demo Mode
 							</Text>
 							<Text className='text-blue-700'>
@@ -152,7 +152,7 @@ export default function ProfileScreen() {
 
 				{/* Profile Features */}
 				<View className='mt-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Profile Features
 					</Text>
 
@@ -167,7 +167,7 @@ export default function ProfileScreen() {
 						].map((feature, index) => (
 							<View
 								key={index}
-								className='bg-background-50 p-3 rounded-lg border border-border-200 mb-3'
+								className='border-border-200 mb-3 rounded-lg border bg-background-50 p-3'
 							>
 								<Text className='text-typography-800'>{feature}</Text>
 							</View>

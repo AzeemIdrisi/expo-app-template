@@ -75,7 +75,7 @@ export default function DemoListScreen() {
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
 				<View className='mb-6'>
-					<Text className='text-3xl font-bold text-typography-900 mb-2'>
+					<Text className='mb-2 text-3xl font-bold text-typography-900'>
 						Component Demos
 					</Text>
 					<Text className='text-lg text-typography-600'>
@@ -87,10 +87,10 @@ export default function DemoListScreen() {
 					{demoItems.map((item) => (
 						<View
 							key={item.id}
-							className='bg-background-50 rounded-xl p-4 border border-border-300 mb-4'
+							className='border-border-300 mb-4 rounded-xl border bg-background-50 p-4'
 						>
 							<View className='mb-3'>
-								<Text className='text-xl font-semibold text-typography-900 mb-1'>
+								<Text className='mb-1 text-xl font-semibold text-typography-900'>
 									{item.title}
 								</Text>
 								<Text className='text-typography-600'>{item.description}</Text>
@@ -107,8 +107,8 @@ export default function DemoListScreen() {
 					))}
 				</View>
 
-				<View className='mt-8 p-4 bg-primary-50 rounded-xl border border-primary-200'>
-					<Text className='text-lg font-semibold text-primary-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-primary-200 bg-primary-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-primary-800'>
 						💡 Pro Tips
 					</Text>
 					<Text className='text-primary-700'>

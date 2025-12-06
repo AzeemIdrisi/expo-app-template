@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { Button, ButtonText } from '@/components/ui/button';
 import {
@@ -83,10 +83,10 @@ export default function ApiDemo() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-2'>
+				<Text className='mb-2 text-3xl font-bold text-typography-900'>
 					API Integration
 				</Text>
-				<Text className='text-lg text-typography-600 mb-6'>
+				<Text className='mb-6 text-lg text-typography-600'>
 					React Query with API calls demonstration
 				</Text>
 
@@ -133,14 +133,14 @@ export default function ApiDemo() {
 
 				{/* Loading State */}
 				{isLoading && (
-					<View className='p-4 bg-blue-50 rounded-xl border border-blue-200 mb-4'>
-						<Text className='text-blue-800 text-center'>Loading posts...</Text>
+					<View className='mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4'>
+						<Text className='text-center text-blue-800'>Loading posts...</Text>
 					</View>
 				)}
 
 				{/* Error State */}
 				{error && (
-					<View className='p-4 bg-red-50 rounded-xl border border-red-200 mb-4'>
+					<View className='mb-4 rounded-xl border border-red-200 bg-red-50 p-4'>
 						<Text className='text-red-800'>
 							Error loading posts: {error.message}
 						</Text>
@@ -150,16 +150,16 @@ export default function ApiDemo() {
 				{/* Posts Data */}
 				{posts && (
 					<View className='mb-6'>
-						<Text className='text-xl font-semibold text-typography-900 mb-4'>
+						<Text className='mb-4 text-xl font-semibold text-typography-900'>
 							Posts ({posts.length})
 						</Text>
 						<View className='space-y-3'>
 							{posts.slice(0, 5).map((post) => (
 								<View
 									key={post.id}
-									className='p-4 bg-background-50 rounded-xl border border-border-200'
+									className='border-border-200 rounded-xl border bg-background-50 p-4'
 								>
-									<Text className='font-semibold text-typography-900 mb-1'>
+									<Text className='mb-1 font-semibold text-typography-900'>
 										{post.title}
 									</Text>
 									<Text
@@ -168,7 +168,7 @@ export default function ApiDemo() {
 									>
 										{post.body}
 									</Text>
-									<Text className='text-xs text-typography-500 mt-2'>
+									<Text className='mt-2 text-xs text-typography-500'>
 										Post ID: {post.id} | User ID: {post.userId}
 									</Text>
 								</View>
@@ -178,8 +178,8 @@ export default function ApiDemo() {
 				)}
 
 				{/* API Info */}
-				<View className='mt-8 p-4 bg-green-50 rounded-xl border border-green-200'>
-					<Text className='text-lg font-semibold text-green-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-green-200 bg-green-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-green-800'>
 						🌐 API Features Demonstrated
 					</Text>
 					<Text className='text-green-700'>
@@ -191,13 +191,13 @@ export default function ApiDemo() {
 					</Text>
 				</View>
 
-				<View className='mt-4 p-4 bg-yellow-50 rounded-xl border border-yellow-200'>
-					<Text className='text-lg font-semibold text-yellow-800 mb-2'>
+				<View className='mt-4 rounded-xl border border-yellow-200 bg-yellow-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-yellow-800'>
 						⚠️ Demo Note
 					</Text>
 					<Text className='text-yellow-700'>
 						This demo uses JSONPlaceholder, a fake REST API. Create, update, and
-						delete operations are simulated and won't persist. In a real app,
+						delete operations are simulated and wont persist. In a real app,
 						these would interact with your actual backend API.
 					</Text>
 				</View>

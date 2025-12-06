@@ -74,21 +74,21 @@ export default function SettingsScreen() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-6'>
+				<Text className='mb-6 text-3xl font-bold text-typography-900'>
 					Settings
 				</Text>
 
 				{/* Theme Settings */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Appearance
 					</Text>
 
-					<View className='bg-background-50 p-4 rounded-xl border border-border-200'>
-						<Text className='text-lg font-medium text-typography-800 mb-2'>
+					<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+						<Text className='mb-2 text-lg font-medium text-typography-800'>
 							Current Theme: {settings.theme}
 						</Text>
-						<Text className='text-sm text-typography-600 mb-3'>
+						<Text className='mb-3 text-sm text-typography-600'>
 							Choose your preferred theme
 						</Text>
 
@@ -99,7 +99,7 @@ export default function SettingsScreen() {
 									variant={settings.theme === theme ? 'solid' : 'outline'}
 									action={settings.theme === theme ? 'primary' : 'secondary'}
 									onPress={() => handleThemeChange(theme)}
-									className='justify-start mb-2'
+									className='mb-2 justify-start'
 								>
 									<ButtonText className='capitalize'>{theme}</ButtonText>
 								</Button>
@@ -110,18 +110,18 @@ export default function SettingsScreen() {
 
 				{/* Notification Settings */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Notifications
 					</Text>
 
-					<View className='bg-background-50 p-4 rounded-xl border border-border-200'>
+					<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
 						{Object.entries(settings.notifications).map(([key, value]) => (
 							<View
 								key={key}
-								className='flex-row justify-between items-center mb-4'
+								className='mb-4 flex-row items-center justify-between'
 							>
 								<View className='flex-1'>
-									<Text className='text-lg font-medium text-typography-800 capitalize'>
+									<Text className='text-lg font-medium capitalize text-typography-800'>
 										{key} Notifications
 									</Text>
 									<Text className='text-sm text-typography-600'>
@@ -143,7 +143,7 @@ export default function SettingsScreen() {
 
 				{/* Storage & Cache */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Storage & Cache
 					</Text>
 
@@ -175,24 +175,24 @@ export default function SettingsScreen() {
 
 				{/* App Information */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						App Information
 					</Text>
 
-					<View className='bg-background-50 p-4 rounded-xl border border-border-200'>
-						<View className='flex-row justify-between mb-3'>
+					<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+						<View className='mb-3 flex-row justify-between'>
 							<Text className='text-typography-700'>Version</Text>
-							<Text className='text-typography-900 font-medium'>1.0.0</Text>
+							<Text className='font-medium text-typography-900'>1.0.0</Text>
 						</View>
 
-						<View className='flex-row justify-between mb-3'>
+						<View className='mb-3 flex-row justify-between'>
 							<Text className='text-typography-700'>Build</Text>
-							<Text className='text-typography-900 font-medium'>1</Text>
+							<Text className='font-medium text-typography-900'>1</Text>
 						</View>
 
 						<View className='flex-row justify-between'>
 							<Text className='text-typography-700'>Environment</Text>
-							<Text className='text-typography-900 font-medium'>
+							<Text className='font-medium text-typography-900'>
 								Development
 							</Text>
 						</View>
@@ -201,7 +201,7 @@ export default function SettingsScreen() {
 
 				{/* Advanced Settings */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Advanced
 					</Text>
 
@@ -230,7 +230,7 @@ export default function SettingsScreen() {
 
 				{/* Settings Features */}
 				<View className='mt-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Settings Features
 					</Text>
 
@@ -245,7 +245,7 @@ export default function SettingsScreen() {
 						].map((feature, index) => (
 							<View
 								key={index}
-								className='bg-background-50 p-3 rounded-lg border border-border-200 mb-3'
+								className='border-border-200 mb-3 rounded-lg border bg-background-50 p-3'
 							>
 								<Text className='text-typography-800'>{feature}</Text>
 							</View>

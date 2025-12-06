@@ -61,10 +61,10 @@ export default function ActionSheetDemoScreen() {
 
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
-			<View className='p-6 space-y-8'>
+			<View className='space-y-8 p-6'>
 				{/* Header */}
 				<View>
-					<Text className='text-3xl font-bold text-typography-900 mb-2'>
+					<Text className='mb-2 text-3xl font-bold text-typography-900'>
 						ActionSheet Components
 					</Text>
 					<Text className='text-lg text-typography-600'>
@@ -217,11 +217,11 @@ export default function ActionSheetDemoScreen() {
 							<ActionsheetDragIndicator />
 						</ActionsheetDragIndicatorWrapper>
 
-						<View className='w-full p-4 border-b border-border-300'>
-							<Text className='text-lg font-semibold text-typography-900 text-center'>
+						<View className='border-border-300 w-full border-b p-4'>
+							<Text className='text-center text-lg font-semibold text-typography-900'>
 								Choose an Action
 							</Text>
-							<Text className='text-sm text-typography-600 text-center mt-1'>
+							<Text className='mt-1 text-center text-sm text-typography-600'>
 								Select from the options below
 							</Text>
 						</View>
@@ -258,7 +258,7 @@ export default function ActionSheetDemoScreen() {
 
 						<ActionsheetItem
 							onPress={() => setShowScrollableSheet(false)}
-							className='border-t border-border-300 mt-2'
+							className='border-border-300 mt-2 border-t'
 						>
 							<ActionsheetItemText className='font-semibold'>
 								Cancel
@@ -270,12 +270,12 @@ export default function ActionSheetDemoScreen() {
 				{/* Usage Examples */}
 				<View className='space-y-6'>
 					<View>
-						<Text className='text-xl font-semibold text-typography-900 mb-4'>
+						<Text className='mb-4 text-xl font-semibold text-typography-900'>
 							Common Use Cases
 						</Text>
 						<View className='space-y-3'>
-							<View className='p-4 bg-background-50 rounded-lg border border-border-200'>
-								<Text className='font-medium text-typography-800 mb-1'>
+							<View className='border-border-200 rounded-lg border bg-background-50 p-4'>
+								<Text className='mb-1 font-medium text-typography-800'>
 									Share Actions
 								</Text>
 								<Text className='text-sm text-typography-600'>
@@ -283,8 +283,8 @@ export default function ActionSheetDemoScreen() {
 								</Text>
 							</View>
 
-							<View className='p-4 bg-background-50 rounded-lg border border-border-200'>
-								<Text className='font-medium text-typography-800 mb-1'>
+							<View className='border-border-200 rounded-lg border bg-background-50 p-4'>
+								<Text className='mb-1 font-medium text-typography-800'>
 									Context Menus
 								</Text>
 								<Text className='text-sm text-typography-600'>
@@ -292,8 +292,8 @@ export default function ActionSheetDemoScreen() {
 								</Text>
 							</View>
 
-							<View className='p-4 bg-background-50 rounded-lg border border-border-200'>
-								<Text className='font-medium text-typography-800 mb-1'>
+							<View className='border-border-200 rounded-lg border bg-background-50 p-4'>
+								<Text className='mb-1 font-medium text-typography-800'>
 									Settings & Options
 								</Text>
 								<Text className='text-sm text-typography-600'>
@@ -305,8 +305,8 @@ export default function ActionSheetDemoScreen() {
 				</View>
 
 				{/* Usage Notes */}
-				<View className='mt-8 p-4 bg-purple-50 rounded-xl border border-purple-200'>
-					<Text className='text-lg font-semibold text-purple-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-purple-200 bg-purple-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-purple-800'>
 						🎨 Design Guidelines
 					</Text>
 					<Text className='text-purple-700'>

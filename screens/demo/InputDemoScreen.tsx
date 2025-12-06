@@ -40,10 +40,10 @@ export default function InputDemoScreen() {
 
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
-			<View className='p-6 space-y-8'>
+			<View className='space-y-8 p-6'>
 				{/* Header */}
 				<View>
-					<Text className='text-3xl font-bold text-typography-900 mb-2'>
+					<Text className='mb-2 text-3xl font-bold text-typography-900'>
 						Input Components
 					</Text>
 					<Text className='text-lg text-typography-600'>
@@ -53,12 +53,12 @@ export default function InputDemoScreen() {
 
 				{/* Basic Inputs */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Basic Inputs
 					</Text>
 					<View className='space-y-4'>
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Default Input
 							</Text>
 							<Input>
@@ -71,7 +71,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Email Input
 							</Text>
 							<Input>
@@ -89,7 +89,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Password Input
 							</Text>
 							<Input>
@@ -109,7 +109,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Search Input
 							</Text>
 							<Input>
@@ -128,12 +128,12 @@ export default function InputDemoScreen() {
 
 				{/* Input Sizes */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Input Sizes
 					</Text>
 					<View className='space-y-3'>
 						<View>
-							<Text className='text-sm text-typography-600 mb-1'>
+							<Text className='mb-1 text-sm text-typography-600'>
 								Small (sm)
 							</Text>
 							<Input size='sm'>
@@ -142,7 +142,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-sm text-typography-600 mb-1'>
+							<Text className='mb-1 text-sm text-typography-600'>
 								Medium (md) - Default
 							</Text>
 							<Input size='md'>
@@ -151,7 +151,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-sm text-typography-600 mb-1'>
+							<Text className='mb-1 text-sm text-typography-600'>
 								Large (lg)
 							</Text>
 							<Input size='lg'>
@@ -160,7 +160,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-sm text-typography-600 mb-1'>
+							<Text className='mb-1 text-sm text-typography-600'>
 								Extra Large (xl)
 							</Text>
 							<Input size='xl'>
@@ -172,12 +172,12 @@ export default function InputDemoScreen() {
 
 				{/* Input Variants */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Input Variants
 					</Text>
 					<View className='space-y-4'>
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Outlined (Default)
 							</Text>
 							<Input variant='outline'>
@@ -186,7 +186,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Underlined
 							</Text>
 							<Input variant='underlined'>
@@ -195,7 +195,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Rounded
 							</Text>
 							<Input variant='rounded'>
@@ -207,12 +207,12 @@ export default function InputDemoScreen() {
 
 				{/* Input States */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Input States
 					</Text>
 					<View className='space-y-4'>
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Validation Example
 							</Text>
 							<Input isInvalid={isInvalid}>
@@ -231,7 +231,7 @@ export default function InputDemoScreen() {
 								/>
 							</Input>
 							{isInvalid && (
-								<Text className='text-sm text-error-600 mt-1'>
+								<Text className='mt-1 text-sm text-error-600'>
 									Input must be at least 3 characters long
 								</Text>
 							)}
@@ -241,7 +241,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Disabled Input
 							</Text>
 							<Input isDisabled>
@@ -250,7 +250,7 @@ export default function InputDemoScreen() {
 						</View>
 
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Read-only Input
 							</Text>
 							<Input isReadOnly>
@@ -265,12 +265,12 @@ export default function InputDemoScreen() {
 
 				{/* Complex Example */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Complex Example
 					</Text>
 					<View className='space-y-4'>
 						<View>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Profile Form
 							</Text>
 							<Input className='mb-3'>
@@ -304,8 +304,8 @@ export default function InputDemoScreen() {
 				</View>
 
 				{/* Usage Notes */}
-				<View className='mt-8 p-4 bg-green-50 rounded-xl border border-green-200'>
-					<Text className='text-lg font-semibold text-green-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-green-200 bg-green-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-green-800'>
 						📝 Usage Notes
 					</Text>
 					<Text className='text-green-700'>

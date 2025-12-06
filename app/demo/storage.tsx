@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { Button, ButtonText } from '@/components/ui/button';
 import { Input, InputField } from '@/components/ui/input';
@@ -26,6 +26,7 @@ export default function StorageDemo() {
 			setTestKey('');
 			setTestValue('');
 		} catch (error) {
+			console.error('Error storing value:', error);
 			Alert.alert('Error', 'Failed to store value');
 		}
 	};
@@ -46,6 +47,7 @@ export default function StorageDemo() {
 				Alert.alert('Not Found', 'No value found for this key');
 			}
 		} catch (error) {
+			console.error('Error retrieving value:', error);
 			Alert.alert('Error', 'Failed to retrieve value');
 		}
 	};
@@ -65,6 +67,7 @@ export default function StorageDemo() {
 							setStoredValue('');
 							Alert.alert('Success', 'All storage cleared!');
 						} catch (error) {
+							console.error('Error clearing storage:', error);
 							Alert.alert('Error', 'Failed to clear storage');
 						}
 					},
@@ -82,22 +85,22 @@ export default function StorageDemo() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-2'>
+				<Text className='mb-2 text-3xl font-bold text-typography-900'>
 					Storage & State
 				</Text>
-				<Text className='text-lg text-typography-600 mb-6'>
+				<Text className='mb-6 text-lg text-typography-600'>
 					MMKV and Zustand state management
 				</Text>
 
 				{/* Storage Test Section */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						MMKV Storage Test
 					</Text>
 
 					<View>
 						<View className='mb-4'>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Storage Key
 							</Text>
 							<Input>
@@ -110,7 +113,7 @@ export default function StorageDemo() {
 						</View>
 
 						<View className='mb-4'>
-							<Text className='text-base font-medium text-typography-700 mb-2'>
+							<Text className='mb-2 text-base font-medium text-typography-700'>
 								Value to Store
 							</Text>
 							<Input>
@@ -136,11 +139,11 @@ export default function StorageDemo() {
 						</View>
 
 						{storedValue && (
-							<View className='p-4 bg-background-50 rounded-xl border border-border-200'>
-								<Text className='text-base font-medium text-typography-700 mb-2'>
+							<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+								<Text className='mb-2 text-base font-medium text-typography-700'>
 									Retrieved Value:
 								</Text>
-								<Text className='text-sm text-typography-600 font-mono'>
+								<Text className='font-mono text-sm text-typography-600'>
 									{storedValue}
 								</Text>
 							</View>
@@ -158,14 +161,14 @@ export default function StorageDemo() {
 
 				{/* State Management Section */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Zustand State Management
 					</Text>
 
 					<View>
 						{/* Auth State */}
-						<View className='p-4 bg-background-50 rounded-xl border border-border-200 mb-4'>
-							<Text className='text-lg font-medium text-typography-800 mb-2'>
+						<View className='border-border-200 mb-4 rounded-xl border bg-background-50 p-4'>
+							<Text className='mb-2 text-lg font-medium text-typography-800'>
 								Authentication State
 							</Text>
 							<Text className='text-typography-600'>
@@ -180,11 +183,11 @@ export default function StorageDemo() {
 						</View>
 
 						{/* App Settings State */}
-						<View className='p-4 bg-background-50 rounded-xl border border-border-200'>
-							<Text className='text-lg font-medium text-typography-800 mb-2'>
+						<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+							<Text className='mb-2 text-lg font-medium text-typography-800'>
 								App Settings State
 							</Text>
-							<Text className='text-typography-600 mb-3'>
+							<Text className='mb-3 text-typography-600'>
 								Current Theme: {settings.theme}
 							</Text>
 							<Button size='sm' onPress={toggleTheme}>
@@ -195,8 +198,8 @@ export default function StorageDemo() {
 				</View>
 
 				{/* Storage Features */}
-				<View className='mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200'>
-					<Text className='text-lg font-semibold text-blue-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-blue-200 bg-blue-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-blue-800'>
 						💾 Storage Features
 					</Text>
 					<Text className='text-blue-700'>
@@ -207,8 +210,8 @@ export default function StorageDemo() {
 					</Text>
 				</View>
 
-				<View className='mt-4 p-4 bg-purple-50 rounded-xl border border-purple-200'>
-					<Text className='text-lg font-semibold text-purple-800 mb-2'>
+				<View className='mt-4 rounded-xl border border-purple-200 bg-purple-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-purple-800'>
 						🏪 State Management Features
 					</Text>
 					<Text className='text-purple-700'>

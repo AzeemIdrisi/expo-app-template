@@ -35,7 +35,7 @@ export default function ButtonDemoScreen() {
 			<View className='p-6'>
 				{/* Header */}
 				<View className='mb-8'>
-					<Text className='text-3xl font-bold text-typography-900 mb-2'>
+					<Text className='mb-2 text-3xl font-bold text-typography-900'>
 						Button Components
 					</Text>
 					<Text className='text-lg text-typography-600'>
@@ -45,7 +45,7 @@ export default function ButtonDemoScreen() {
 
 				{/* Button Actions */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Button Actions
 					</Text>
 					<View>
@@ -81,7 +81,7 @@ export default function ButtonDemoScreen() {
 
 				{/* Button Variants */}
 				<View className='mb-8'>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Button Variants
 					</Text>
 					<View>
@@ -115,7 +115,7 @@ export default function ButtonDemoScreen() {
 
 				{/* Button Sizes */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Button Sizes
 					</Text>
 					<View className='space-y-3'>
@@ -143,7 +143,7 @@ export default function ButtonDemoScreen() {
 
 				{/* Buttons with Icons */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Buttons with Icons
 					</Text>
 					<View className='space-y-3'>
@@ -166,7 +166,7 @@ export default function ButtonDemoScreen() {
 
 				{/* Button States */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Button States
 					</Text>
 					<View className='space-y-3'>
@@ -185,11 +185,11 @@ export default function ButtonDemoScreen() {
 
 				{/* Button Group */}
 				<View>
-					<Text className='text-xl font-semibold text-typography-900 mb-4'>
+					<Text className='mb-4 text-xl font-semibold text-typography-900'>
 						Button Groups
 					</Text>
 
-					<Text className='text-base text-typography-600 mb-3'>
+					<Text className='mb-3 text-base text-typography-600'>
 						Horizontal Group:
 					</Text>
 					<ButtonGroup flexDirection='row' space='sm'>
@@ -204,7 +204,7 @@ export default function ButtonDemoScreen() {
 						</Button>
 					</ButtonGroup>
 
-					<Text className='text-base text-typography-600 mb-3 mt-6'>
+					<Text className='mb-3 mt-6 text-base text-typography-600'>
 						Vertical Group:
 					</Text>
 					<ButtonGroup flexDirection='column' space='sm'>
@@ -218,8 +218,8 @@ export default function ButtonDemoScreen() {
 				</View>
 
 				{/* Usage Notes */}
-				<View className='mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200'>
-					<Text className='text-lg font-semibold text-blue-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-blue-200 bg-blue-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-blue-800'>
 						📚 Usage Notes
 					</Text>
 					<Text className='text-blue-700'>

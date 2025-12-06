@@ -34,10 +34,10 @@ export default function AlertsDemo() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-2'>
+				<Text className='mb-2 text-3xl font-bold text-typography-900'>
 					Alert Dialogs
 				</Text>
-				<Text className='text-lg text-typography-600 mb-6'>
+				<Text className='mb-6 text-lg text-typography-600'>
 					Gluestack AlertDialog components for rich user interactions
 				</Text>
 
@@ -62,8 +62,8 @@ export default function AlertsDemo() {
 					</Button>
 				</View>
 
-				<View className='mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200'>
-					<Text className='text-lg font-semibold text-blue-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-blue-200 bg-blue-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-blue-800'>
 						💡 Alert Best Practices
 					</Text>
 					<Text className='text-blue-700'>

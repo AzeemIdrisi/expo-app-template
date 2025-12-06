@@ -13,10 +13,10 @@ export default function SkeletonDemo() {
 	return (
 		<ScrollView className='flex-1 bg-background-0'>
 			<View className='p-6'>
-				<Text className='text-3xl font-bold text-typography-900 mb-2'>
+				<Text className='mb-2 text-3xl font-bold text-typography-900'>
 					Skeleton Loaders
 				</Text>
-				<Text className='text-lg text-typography-600 mb-6'>
+				<Text className='mb-6 text-lg text-typography-600'>
 					Loading states and content placeholders
 				</Text>
 
@@ -26,14 +26,14 @@ export default function SkeletonDemo() {
 
 				<View className='space-y-6'>
 					{/* Profile Card Skeleton */}
-					<View className='p-4 bg-background-50 rounded-xl border border-border-200'>
-						<Text className='text-lg font-semibold text-typography-900 mb-4'>
+					<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+						<Text className='mb-4 text-lg font-semibold text-typography-900'>
 							Profile Card
 						</Text>
 
 						{isLoading ? (
 							<View className='flex-row items-center space-x-4'>
-								<Skeleton className='w-16 h-16 rounded-full' />
+								<Skeleton className='h-16 w-16 rounded-full' />
 								<View className='flex-1 space-y-2'>
 									<Skeleton className='h-4 w-3/4' />
 									<Skeleton className='h-3 w-1/2' />
@@ -42,8 +42,8 @@ export default function SkeletonDemo() {
 							</View>
 						) : (
 							<View className='flex-row items-center space-x-4'>
-								<View className='w-16 h-16 rounded-full bg-primary-500 items-center justify-center'>
-									<Text className='text-white font-bold text-xl'>JD</Text>
+								<View className='h-16 w-16 items-center justify-center rounded-full bg-primary-500'>
+									<Text className='text-xl font-bold text-white'>JD</Text>
 								</View>
 								<View className='flex-1'>
 									<Text className='text-lg font-semibold text-typography-900'>
@@ -57,8 +57,8 @@ export default function SkeletonDemo() {
 					</View>
 
 					{/* Article List Skeleton */}
-					<View className='p-4 bg-background-50 rounded-xl border border-border-200'>
-						<Text className='text-lg font-semibold text-typography-900 mb-4'>
+					<View className='border-border-200 rounded-xl border bg-background-50 p-4'>
+						<Text className='mb-4 text-lg font-semibold text-typography-900'>
 							Article List
 						</Text>
 
@@ -76,29 +76,29 @@ export default function SkeletonDemo() {
 											<Text className='text-base font-semibold text-typography-900'>
 												Article Title {item}
 											</Text>
-											<Text className='text-sm text-typography-600 mt-1'>
+											<Text className='mt-1 text-sm text-typography-600'>
 												This is a sample article description that shows what the
 												content would look like.
 											</Text>
-											<Text className='text-xs text-typography-500 mt-1'>
+											<Text className='mt-1 text-xs text-typography-500'>
 												Published 2 hours ago
 											</Text>
 										</View>
 									)}
-									{item < 3 && <View className='h-px bg-border-200 my-3' />}
+									{item < 3 && <View className='bg-border-200 my-3 h-px' />}
 								</View>
 							))}
 						</View>
 					</View>
 				</View>
 
-				<View className='mt-8 p-4 bg-green-50 rounded-xl border border-green-200'>
-					<Text className='text-lg font-semibold text-green-800 mb-2'>
+				<View className='mt-8 rounded-xl border border-green-200 bg-green-50 p-4'>
+					<Text className='mb-2 text-lg font-semibold text-green-800'>
 						🎯 Loading State Tips
 					</Text>
 					<Text className='text-green-700'>
 						• Match skeleton shapes to actual content{'\n'}• Use consistent
-						animation timing{'\n'}• Show skeletons immediately, don't delay
+						animation timing{'\n'}• Show skeletons immediately, dont delay
 						{'\n'}• Consider progressive loading for better UX{'\n'}• Test on
 						slow networks to verify effectiveness
 					</Text>

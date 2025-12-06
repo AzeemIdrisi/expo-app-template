@@ -228,8 +228,8 @@ login.mutate({ email: 'user@example.com', password: 'password' });
 logout.mutate();
 ```
 
-Authentication state is automatically persisted using MMKV and
-synchronized across the app.
+Authentication state is automatically persisted using MMKV and synchronized
+across the app.
 
 ## 📱 Navigation
 

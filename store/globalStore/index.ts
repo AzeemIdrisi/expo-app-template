@@ -46,9 +46,7 @@ export const useGlobalStore = create<GlobalStore>()(
 			set({ settings: newSettings });
 		},
 
-		setNotificationSettings: (
-			notifications: AppSettings['notifications']
-		) => {
+		setNotificationSettings: (notifications: AppSettings['notifications']) => {
 			const newSettings = { ...get().settings, notifications };
 			StorageService.set('app_settings', newSettings);
 			set({ settings: newSettings });
@@ -66,10 +64,8 @@ export const useGlobalStore = create<GlobalStore>()(
 		initializeApp: () => {
 			try {
 				// Load settings from storage
-				const savedSettings =
-					StorageService.get<AppSettings>('app_settings');
-				const isOnboardingCompleted =
-					StorageService.isOnboardingCompleted();
+				const savedSettings = StorageService.get<AppSettings>('app_settings');
+				const isOnboardingCompleted = StorageService.isOnboardingCompleted();
 
 				set({
 					settings: savedSettings || defaultSettings,
