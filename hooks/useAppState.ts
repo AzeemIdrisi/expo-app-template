@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
+import { initializeAsync } from '../services/storage/storageService';
 import { useAuthStore } from '../store/authStore';
 import { useGlobalStore } from '../store/globalStore';
 
@@ -52,11 +53,12 @@ export const useAppInitialization = () => {
 	useEffect(() => {
 		const initializeAppData = async () => {
 			try {
+				// Initialize storage first (required when using AsyncStorage fallback, e.g. Expo Go)
+				await initializeAsync();
 				// Initialize global app state
-				await initializeApp();
-
+				initializeApp();
 				// Initialize auth state
-				await initializeAuth();
+				initializeAuth();
 			} catch (error) {
 				console.error('App initialization error:', error);
 			}

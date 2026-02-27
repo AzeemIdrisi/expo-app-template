@@ -9,6 +9,7 @@ import {
 } from '@react-navigation/native';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import 'react-native-reanimated';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { useColorScheme } from '@/components/useColorScheme';
@@ -61,19 +62,21 @@ function RootLayoutNav() {
 	const colorScheme = useColorScheme();
 
 	return (
-		<QueryClientProvider client={queryClient}>
-			<GluestackUIProvider mode={colorScheme || 'light'}>
-				<ThemeProvider
-					value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
-				>
-					<AppInitializer>
-						<Stack>
-							<Stack.Screen name='(tabs)' options={{ headerShown: false }} />
-						</Stack>
-					</AppInitializer>
-				</ThemeProvider>
-			</GluestackUIProvider>
-		</QueryClientProvider>
+		<SafeAreaProvider>
+			<QueryClientProvider client={queryClient}>
+				<GluestackUIProvider mode={colorScheme || 'light'}>
+					<ThemeProvider
+						value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
+					>
+						<AppInitializer>
+							<Stack>
+								<Stack.Screen name='(tabs)' options={{ headerShown: false }} />
+							</Stack>
+						</AppInitializer>
+					</ThemeProvider>
+				</GluestackUIProvider>
+			</QueryClientProvider>
+		</SafeAreaProvider>
 	);
 }
 
