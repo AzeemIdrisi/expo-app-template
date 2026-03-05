@@ -161,11 +161,9 @@ export default function SettingsScreen() {
 							variant='outline'
 							action='secondary'
 							onPress={() => {
-								const keys = StorageService.get('all_keys') || [];
-								Alert.alert(
-									'Storage Info',
-									`Currently storing ${keys.length} items`
-								);
+								const keys = StorageService.get<string[]>('all_keys') ?? [];
+								const count = Array.isArray(keys) ? keys.length : 0;
+								Alert.alert('Storage Info', `Currently storing ${count} items`);
 							}}
 						>
 							<ButtonText>View Storage Info</ButtonText>

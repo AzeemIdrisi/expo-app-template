@@ -15,7 +15,8 @@ export default function TabLayout() {
 	return (
 		<Tabs
 			screenOptions={{
-				tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+				tabBarActiveTintColor:
+					Colors[colorScheme === 'dark' ? 'dark' : 'light'].tint,
 				headerShown: true,
 				tabBarStyle: {
 					backgroundColor: colorScheme === 'dark' ? '#000000' : '#FFFFFF',

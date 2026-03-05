@@ -74,7 +74,7 @@ export const useComments = (postId?: number) => {
 	return useQuery({
 		queryKey: postId
 			? queryKeys.comments.byPost(postId)
-			: queryKeys.comments.lists({}),
+			: queryKeys.comments.lists(),
 		queryFn: () => demoApi.getComments(postId),
 		select: (response) => response.data,
 	});

@@ -62,7 +62,7 @@ function RootLayoutNav() {
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<GluestackUIProvider mode={colorScheme || 'light'}>
+			<GluestackUIProvider mode={colorScheme === 'dark' ? 'dark' : 'light'}>
 				<ThemeProvider
 					value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
 				>

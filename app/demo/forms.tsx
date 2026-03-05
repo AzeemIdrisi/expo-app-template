@@ -5,6 +5,22 @@ import { Button, ButtonText } from '@/components/ui/button';
 import { FormControl } from '@/components/ui/form-control';
 import { Input, InputField, InputIcon, InputSlot } from '@/components/ui/input';
 
+type FormErrors = {
+	firstName?: string;
+	email?: string;
+	password?: string;
+	confirmPassword?: string;
+};
+
+type FormDataKey = keyof {
+	firstName: string;
+	lastName: string;
+	email: string;
+	phone: string;
+	password: string;
+	confirmPassword: string;
+};
+
 export default function FormsDemo() {
 	const [formData, setFormData] = useState({
 		firstName: '',
@@ -15,10 +31,10 @@ export default function FormsDemo() {
 		confirmPassword: '',
 	});
 
-	const [errors, setErrors] = useState({});
+	const [errors, setErrors] = useState<FormErrors>({});
 
 	const validateForm = () => {
-		const newErrors = {};
+		const newErrors: FormErrors = {};
 
 		if (!formData.firstName.trim()) {
 			newErrors.firstName = 'First name is required';
@@ -50,11 +66,13 @@ export default function FormsDemo() {
 		}
 	};
 
-	const updateField = (field, value) => {
+	const updateField = (field: FormDataKey, value: string) => {
 		setFormData({ ...formData, [field]: value });
 		// Clear error when user starts typing
-		if (errors[field]) {
-			setErrors({ ...errors, [field]: undefined });
+		if (field in errors) {
+			const next = { ...errors };
+			delete (next as Record<string, unknown>)[field];
+			setErrors(next);
 		}
 	};
 
